@@ -8628,17 +8628,17 @@
         },
         {
             "name": "wikimedia/parsoid",
-            "version": "v0.25.0-a4",
-            "version_normalized": "0.25.0.0-alpha4",
+            "version": "v0.25.0-a5",
+            "version_normalized": "0.25.0.0-alpha5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-services-parsoid.git",
-                "reference": "f6ed6eb983b852477cf384474676777ad0e48453"
+                "reference": "f4f1d4679956d6d7326fd2712ab97a3d7b4bf63e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-services-parsoid/zipball/f6ed6eb983b852477cf384474676777ad0e48453",
-                "reference": "f6ed6eb983b852477cf384474676777ad0e48453",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-services-parsoid/zipball/f4f1d4679956d6d7326fd2712ab97a3d7b4bf63e",
+                "reference": "f4f1d4679956d6d7326fd2712ab97a3d7b4bf63e",
                 "shasum": ""
             },
             "require": {
@@ -8682,8 +8682,8 @@
                 "ext-excimer": "Needed to support flamegraphs in parse.php",
                 "ext-readline": "Needed to support repl.php"
             },
-            "time": "2026-11-23T14:36:58+00:00",
-            "published-time": "2026-11-23T20:39:29+00:00",
+            "time": "2026-11-27T15:11:50+00:00",
+            "published-time": "2026-11-30T15:29:56+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -8709,7 +8709,7 @@
             ],
             "support": {
                 "irc": "irc://irc.libera.chat/mediawiki-parsoid",
-                "source": "https://github.com/wikimedia/mediawiki-services-parsoid/tree/v0.25.0-a4",
+                "source": "https://github.com/wikimedia/mediawiki-services-parsoid/tree/v0.25.0-a5",
                 "wiki": "https://www.mediawiki.org/wiki/Parsoid"
             },
             "install-path": "../wikimedia/parsoid"
