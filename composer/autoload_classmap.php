@@ -338,7 +338,6 @@ return array(
     'Less_SourceMap_Base64VLQ' => $vendorDir . '/wikimedia/less.php/lib/Less/SourceMap/Base64VLQ.php',
     'Less_SourceMap_Generator' => $vendorDir . '/wikimedia/less.php/lib/Less/SourceMap/Generator.php',
     'Less_Tree' => $vendorDir . '/wikimedia/less.php/lib/Less/Tree.php',
-    'Less_Tree_Alpha' => $vendorDir . '/wikimedia/less.php/lib/Less/Tree/Alpha.php',
     'Less_Tree_Anonymous' => $vendorDir . '/wikimedia/less.php/lib/Less/Tree/Anonymous.php',
     'Less_Tree_Assignment' => $vendorDir . '/wikimedia/less.php/lib/Less/Tree/Assignment.php',
     'Less_Tree_AtRule' => $vendorDir . '/wikimedia/less.php/lib/Less/Tree/AtRule.php',
