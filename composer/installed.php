@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'f2ca39fd690adbcc702a0825f3569acd95ffac48',
+        'reference' => '986349512513381112ed673668ab5d91c46f618c',
         'type' => 'library',
         'install_path' => __DIR__ . '/../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'f2ca39fd690adbcc702a0825f3569acd95ffac48',
+            'reference' => '986349512513381112ed673668ab5d91c46f618c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../',
             'aliases' => array(),
@@ -482,6 +482,12 @@
                 0 => '1.99',
             ),
         ),
+        'symfony/polyfill-php82' => array(
+            'dev_requirement' => false,
+            'replaced' => array(
+                0 => '1.99',
+            ),
+        ),
         'symfony/polyfill-php83' => array(
             'dev_requirement' => false,
             'replaced' => array(
@@ -828,9 +834,9 @@
             'dev_requirement' => false,
         ),
         'wikimedia/remex-html' => array(
-            'pretty_version' => '6.0.0',
-            'version' => '6.0.0.0',
-            'reference' => '7acedc5ed23394703e69e58fc32ade2e7d28ad7b',
+            'pretty_version' => '6.0.2',
+            'version' => '6.0.2.0',
+            'reference' => 'd936bd25225e0aa0a113b401ba99034a19854926',
             'type' => 'library',
             'install_path' => __DIR__ . '/../wikimedia/remex-html',
             'aliases' => array(),

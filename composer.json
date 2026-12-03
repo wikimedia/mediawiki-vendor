@@ -89,7 +89,7 @@
 		"wikimedia/parsoid": "0.24.2",
 		"wikimedia/purtle": "2.0.0",
 		"wikimedia/relpath": "4.1.1",
-		"wikimedia/remex-html": "6.0.0",
+		"wikimedia/remex-html": "6.0.2",
 		"wikimedia/request-timeout": "3.0.0",
 		"wikimedia/running-stat": "2.2.0",
 		"wikimedia/scoped-callback": "5.0.0",
@@ -116,6 +116,7 @@
 		"symfony/polyfill-php73": "1.99",
 		"symfony/polyfill-php80": "1.99",
 		"symfony/polyfill-php81": "1.99",
+		"symfony/polyfill-php82": "1.99",
 		"symfony/polyfill-php83": "1.99",
 		"symfony/polyfill-uuid": "1.99"
 	},
