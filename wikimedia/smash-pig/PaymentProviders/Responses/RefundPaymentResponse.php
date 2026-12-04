@@ -26,6 +26,20 @@ class RefundPaymentResponse extends PaymentProviderExtendedResponse {
 	protected $gateway_parent_id;
 
 	/**
+	 * Refund ID from the processor that moved the money (eg. PayPal behind Braintree)
+	 *
+	 * @var string|null
+	 */
+	protected $backend_processor_reversal_id;
+
+	/**
+	 * Refund ID from the orchestrator in front of the backend processor (eg. Gravy, Braintree)
+	 *
+	 * @var string|null
+	 */
+	protected $payment_orchestrator_reversal_id;
+
+	/**
 	 * @var string|null
 	 */
 	protected $gateway;
@@ -64,6 +78,24 @@ class RefundPaymentResponse extends PaymentProviderExtendedResponse {
 	 */
 	public function setGatewayParentId( string $parent_id ): static {
 		$this->gateway_parent_id = $parent_id;
+		return $this;
+	}
+
+	public function getBackendProcessorReversalId(): ?string {
+		return $this->backend_processor_reversal_id;
+	}
+
+	public function setBackendProcessorReversalId( ?string $reversalId ): static {
+		$this->backend_processor_reversal_id = $reversalId;
+		return $this;
+	}
+
+	public function getPaymentOrchestratorReversalId(): ?string {
+		return $this->payment_orchestrator_reversal_id;
+	}
+
+	public function setPaymentOrchestratorReversalId( ?string $reversalId ): static {
+		$this->payment_orchestrator_reversal_id = $reversalId;
 		return $this;
 	}
 

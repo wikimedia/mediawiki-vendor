@@ -254,6 +254,11 @@ class DonationTest extends TestCase {
 		$this->assertSame( 'jane@example.org', $donation->getEmail() );
 	}
 
+	public function testGetsEffectiveDate(): void {
+		$this->assertSame( '2026-11-24T00:00:00Z', ( new Donation( [ 'effective_date' => '2026-11-24T00:00:00Z' ] ) )->getEffectiveDate() );
+		$this->assertSame( '', ( new Donation( [] ) )->getEffectiveDate() );
+	}
+
 	public function testGetsPlatformName(): void {
 		$donation = new Donation( [
 			'platform' => [

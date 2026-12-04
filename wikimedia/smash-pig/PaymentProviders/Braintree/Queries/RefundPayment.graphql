@@ -10,6 +10,11 @@ mutation RefundPayment($input: RefundTransactionInput!) {
       }
       orderId
       status
+      details {
+        ... on PayPalRefundDetails {
+          refundId
+        }
+      }
       statusHistory {
         ... on SettlementDeclinedEvent {
 		  processorResponse {

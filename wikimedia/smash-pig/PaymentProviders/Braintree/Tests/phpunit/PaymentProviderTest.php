@@ -224,6 +224,38 @@ class PaymentProviderTest extends BaseSmashPigUnitTestCase {
 		$response = $provider->refundPayment( $request );
 		$this->assertEquals( FinalStatus::COMPLETE, $response->getStatus() );
 		$this->assertCount( 0, array_merge( $response->getValidationErrors(), $response->getErrors() ) );
+		$this->assertEquals( 'cmVmdW5kX2I2bm0ydGE3', $response->getPaymentOrchestratorReversalId() );
+		$this->assertNull( $response->getBackendProcessorReversalId() );
+	}
+
+	/**
+	 * PayPal refunds via Braintree carry PayPal's own refund ID as the backend processor's.
+	 * @see https://phabricator.wikimedia.org/T444253
+	 */
+	public function testRefundPaymentPayPalSuccess(): void {
+		$this->api->expects( $this->once() )
+			->method( 'refundPayment' )
+			->willReturn( [
+				'data' => [
+					'refundTransaction' => [
+						'refund' => [
+							'id' => 'cmVmdW5kX2I2bm0ydGE3',
+							'orderId' => '255578139.1',
+							'status' => 'SETTLING',
+							'details' => [ 'refundId' => '72F90146CK390544C' ],
+							'statusHistory' => [ [] ],
+						]
+					],
+				],
+			] );
+
+		$response = ( new PaymentProvider() )->refundPayment( [
+			'gateway_txn_id' => 'dHJhbnNhY3Rpb25fOHdrNzI0NXk',
+			'order_id' => '255578139.1',
+		] );
+		$this->assertTrue( $response->isSuccessful() );
+		$this->assertEquals( 'cmVmdW5kX2I2bm0ydGE3', $response->getPaymentOrchestratorReversalId() );
+		$this->assertEquals( '72F90146CK390544C', $response->getBackendProcessorReversalId() );
 	}
 
 	/**

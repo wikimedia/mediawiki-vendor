@@ -58,6 +58,8 @@ class AuditTest extends TestCase {
 		$rows = $this->parseFile();
 		$donation = $rows[1];
 		$this->assertEquals( 'The Bart & Lisa Giving Account', $donation['donor_advised_fund_name'] );
+		$this->assertEquals( 'https://wikimediafoundation.org/give/donor-advised-funds/', $donation['dafpay_url'] );
+		$this->assertArrayNotHasKey( 'dafpay_url', $rows[0] );
 	}
 
 	/**

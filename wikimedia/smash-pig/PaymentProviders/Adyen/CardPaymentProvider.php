@@ -71,6 +71,7 @@ class CardPaymentProvider extends PaymentProvider {
 			new ApprovalNeededCreatePaymentStatus(),
 			$rawStatus
 		);
+		$this->mapSuspectedFraud( $response, $rawResponse );
 		if ( $rawStatus === 'RedirectShopper' ) {
 			$response->setRedirectUrl( $rawResponse['action']['url'] )
 				->setRedirectData( $rawResponse['action']['data'] );

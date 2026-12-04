@@ -4,6 +4,7 @@ namespace SmashPig\PaymentProviders\Gravy;
 
 use Gr4vy\Gr4vyConfig;
 use SmashPig\Core\Context;
+use SmashPig\Core\Http\OutboundRequest;
 use SmashPig\Core\Logging\ApiOperation;
 use SmashPig\Core\Logging\ApiOperationAttribute;
 use SmashPig\Core\Logging\TaggedLogger;
@@ -114,6 +115,34 @@ class Api {
 			$response = $this->gravyApiClient->deletePaymentMethod( $payment_method_id );
 
 			return self::handleGravySDKResponse( $payment_method_id, $response, 'Delete Payment Token' );
+		} );
+	}
+
+	/**
+	 * Uses the rest API to list the network tokens associated with a stored payment method.
+	 * The Gravy SDK has no method for this endpoint, so we make the request directly.
+	 *
+	 * @param string $paymentMethodId
+	 * @return array
+	 * @link https://docs.gr4vy.com/reference/network-tokens/list-network-tokens
+	 */
+	#[ApiOperationAttribute( ApiOperation::GET_SAVED_PAYMENT_DETAILS )]
+	public function listNetworkTokens( string $paymentMethodId ): array {
+		return $this->timedCall( __FUNCTION__, function () use ( $paymentMethodId ) {
+			$c = Context::get()->getProviderConfiguration();
+			$accessToken = Gr4vyConfig::getToken(
+				$c->val( 'privateKeyLocation' ), [ 'payment-methods.read' ]
+			);
+			$url = $this->gravyApiClient->getHost() . '/payment-methods/' .
+				rawurlencode( $paymentMethodId ) . '/network-tokens';
+
+			$request = new OutboundRequest( $url );
+			$request->setHeader( 'Authorization', 'Bearer ' . $accessToken );
+			$request->setHeader( 'Content-Type', 'application/json' );
+			$request->setHeader( 'X-GR4VY-MERCHANT-ACCOUNT-ID', $c->val( 'merchantAccountId' ) );
+			$response = json_decode( $request->execute()['body'], true );
+
+			return self::handleGravySDKResponse( $paymentMethodId, $response, 'List Network Tokens' );
 		} );
 	}
 

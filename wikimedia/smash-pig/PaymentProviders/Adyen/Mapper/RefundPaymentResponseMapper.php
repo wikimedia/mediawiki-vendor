@@ -15,6 +15,7 @@ class RefundPaymentResponseMapper extends ResponseMapper {
 		}
 		if ( isset( $rawResponse['pspReference'] ) ) {
 			$response->setGatewayRefundId( $rawResponse['pspReference'] );
+			$response->setBackendProcessorReversalId( $rawResponse['pspReference'] );
 		}
 		$this->mapPaymentPspReference( $response, $rawResponse['paymentPspReference'] ?? null );
 	}

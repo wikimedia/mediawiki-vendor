@@ -196,7 +196,7 @@ abstract class PaymentProvider implements
 			if ( isset( $storedMethod['variant'] ) ) {
 				try {
 					[ $method, $submethod ] = ReferenceData::decodePaymentMethod(
-						$storedMethod['variant'], $storedMethod['paymentMethodVariant'] ?? false
+						$storedMethod['variant'], $storedMethod['paymentMethodVariant'] ?? null
 					);
 					$paymentDetailsObject
 						->setPaymentMethod( $method )
@@ -513,7 +513,7 @@ abstract class PaymentProvider implements
 		}
 		if ( isset( $additionalData['paymentMethod'] ) ) {
 			[ $method, $submethod ] = ReferenceData::decodePaymentMethod(
-				$additionalData['paymentMethod'], $additionalData['paymentMethodVariant']
+				$additionalData['paymentMethod'], $additionalData['paymentMethodVariant'] ?? null
 			);
 			$response->setPaymentSubmethod( $submethod )->setPaymentMethod( $method );
 		}
@@ -603,6 +603,20 @@ abstract class PaymentProvider implements
 				'Restricted Card',
 				'Revocation Of Auth',
 				'Issuer Suspected Fraud',
+			] ) ) {
+				$response->setSuspectedFraud( true );
+			}
+		}
+		if ( isset( $rawResponse['additionalData']['refusalCodeRaw'] ) ) {
+			if ( in_array( $rawResponse['additionalData']['refusalCodeRaw'], [
+				'07', # Pickup Card, Special Condition
+				'34', # Suspected Fraud, Retain Card
+				'41', # Card reported lost
+				'43', # Card reported stolen
+				'59', # Suspected Fraud
+				'63', # Security violation
+				'67', # Capture Card (Often tied to suspected counterfeit cards)
+				'83', # Fraud (Card absent)
 			] ) ) {
 				$response->setSuspectedFraud( true );
 			}

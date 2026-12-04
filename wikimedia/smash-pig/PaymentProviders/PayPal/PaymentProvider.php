@@ -161,6 +161,7 @@ class PaymentProvider implements
 			}
 			$response->setStatus( FinalStatus::COMPLETE );
 			$response->setGatewayRefundId( $rawResponse[ 'REFUNDTRANSACTIONID' ] );
+			$response->setBackendProcessorReversalId( $rawResponse[ 'REFUNDTRANSACTIONID' ] );
 		} else {
 			$response->setSuccessful( false );
 			$response->setStatus( FinalStatus::FAILED );

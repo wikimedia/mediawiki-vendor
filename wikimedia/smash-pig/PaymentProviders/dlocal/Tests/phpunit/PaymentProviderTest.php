@@ -516,6 +516,8 @@ class PaymentProviderTest extends BaseSmashPigUnitTestCase {
 		] );
 
 		$this->assertEquals( FinalStatus::COMPLETE, $response->getStatus() );
+		$this->assertEquals( 'REF-2486-x1ksvms9-02i79154s541he-k9vut3buvg8c', $response->getBackendProcessorReversalId() );
+		$this->assertNull( $response->getPaymentOrchestratorReversalId() );
 	}
 
 	public function testPaymentRefundWithoutGatewayTxnId(): void {

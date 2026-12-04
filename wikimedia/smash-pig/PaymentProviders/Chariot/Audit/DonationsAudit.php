@@ -94,6 +94,7 @@ class DonationsAudit implements AuditParser {
 			'country' => $row['country'],
 			'manual_review' => $this->getManualReview( $row ),
 			'check_number' => $row['check_number'],
+			'dafpay_url' => $row['dafpay_url'] ?? '',
 		];
 		$this->validateAmounts( $msg );
 

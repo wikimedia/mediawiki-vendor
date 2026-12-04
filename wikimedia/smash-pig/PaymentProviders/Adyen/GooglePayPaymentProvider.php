@@ -24,6 +24,7 @@ class GooglePayPaymentProvider extends PaymentProvider {
 			$rawResponse['resultCode'] ?? null
 		);
 		( new CreatePaymentResponseMapper() )->mapGatewayTxnIdAndErrors( $response, $rawResponse );
+		$this->mapSuspectedFraud( $response, $rawResponse );
 		// additionalData has the recurring details
 		if ( isset( $rawResponse['additionalData'] ) ) {
 			$this->mapAdditionalData( $rawResponse['additionalData'], $response );

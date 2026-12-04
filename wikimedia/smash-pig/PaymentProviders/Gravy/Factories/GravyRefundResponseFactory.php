@@ -47,6 +47,7 @@ class GravyRefundResponseFactory extends GravyPaymentResponseFactory {
 	protected static function setRefundId( RefundPaymentResponse $refundResponse, array $normalizedResponse ): void {
 		if ( !empty( $normalizedResponse['gateway_refund_id'] ) ) {
 			$refundResponse->setGatewayRefundId( $normalizedResponse['gateway_refund_id'] );
+			$refundResponse->setPaymentOrchestratorReversalId( $normalizedResponse['gateway_refund_id'] );
 		}
 	}
 
@@ -57,8 +58,9 @@ class GravyRefundResponseFactory extends GravyPaymentResponseFactory {
 	}
 
 	protected static function setPaymentServiceRefundId( RefundResponse $refundResponse, array $normalizedResponse ): void {
-		if ( !empty( $normalizedResponse['gateway_service_refund_id'] ) ) {
+		if ( !empty( $normalizedResponse['payment_service_refund_id'] ) ) {
 			$refundResponse->setPaymentServiceRefundId( $normalizedResponse['payment_service_refund_id'] );
+			$refundResponse->setBackendProcessorReversalId( $normalizedResponse['payment_service_refund_id'] );
 		}
 	}
 

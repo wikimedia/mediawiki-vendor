@@ -4,6 +4,7 @@ namespace SmashPig\PaymentProviders\Adyen\Maintenance;
 
 require __DIR__ . '/../../../Maintenance/MaintenanceBase.php';
 
+use SmashPig\Core\Context;
 use SmashPig\Core\Logging\Logger;
 use SmashPig\Maintenance\MaintenanceBase;
 use SmashPig\PaymentProviders\Adyen\PaymentProvider;
@@ -21,6 +22,12 @@ class TestAdyenRecurring extends MaintenanceBase {
 		$this->addOption( 'currency', 'recurring payment currency', false );
 		$this->addOption( 'amount', 'recurring payment amount', false );
 		$this->addOption( 'method', 'payment method', 'cc' );
+		$this->addOption( 'network-token', 'network token number (charged instead of --token)', false );
+		$this->addOption( 'expiry-month', 'network token expiry month, MM', false );
+		$this->addOption( 'expiry-year', 'network token expiry year, YYYY', false );
+		$this->addOption( 'holder-name', 'cardholder name', false );
+		$this->addOption( 'network-tx-ref', 'scheme transaction ID (networkTxReference) from the first payment', false );
+		$this->addOption( 'brand', 'optional card network, e.g. visa, mc', false );
 
 		$this->desiredOptions['config-node']['default'] = 'adyen';
 	}
@@ -45,6 +52,11 @@ class TestAdyenRecurring extends MaintenanceBase {
 		$params['currency'] = $this->getOption( 'currency' );
 		$params['amount'] = floatval( $this->getOption( 'amount' ) );
 
+		if ( $this->getOption( 'network-token' ) ) {
+			$this->chargeNetworkToken( $adyen, $params );
+			return;
+		}
+
 		// this is the Authorise call
 		$createPaymentResponse = $adyen->createPayment( $params );
 		if ( $createPaymentResponse->isSuccessful() ) {
@@ -67,6 +79,44 @@ class TestAdyenRecurring extends MaintenanceBase {
 					"Recurring Payment Attempt Failed: " . json_encode( $approvePaymentResponse->getRawResponse() )
 				);
 			}
+		}
+	}
+
+	/**
+	 * Authorise and capture a charge on a network token we hold ourselves. Calls the
+	 * Api directly because CardPaymentProvider::createPayment has no network token path.
+	 *
+	 * @param PaymentProvider $adyen
+	 * @param array $params
+	 */
+	protected function chargeNetworkToken( PaymentProvider $adyen, array $params ): void {
+		$api = Context::get()->getProviderConfiguration()->object( 'api' );
+		$rawResponse = $api->createPaymentFromNetworkToken( $params + [
+			'network_token' => $this->getOption( 'network-token' ),
+			'expiry_month' => $this->getOption( 'expiry-month' ),
+			'expiry_year' => $this->getOption( 'expiry-year' ),
+			'holder_name' => $this->getOption( 'holder-name' ),
+			'network_payment_reference' => $this->getOption( 'network-tx-ref' ),
+			'brand' => $this->getOption( 'brand' ),
+		] );
+
+		if ( ( $rawResponse['resultCode'] ?? null ) !== 'Authorised' ) {
+			Logger::info( "Network Token Payment Attempt Failed: " . json_encode( $rawResponse ) );
+			return;
+		}
+		Logger::info( "Network Token Payment Authorised: " . json_encode( $rawResponse ) );
+
+		// this is the Capture call
+		$params['gateway_txn_id'] = $rawResponse['pspReference'];
+		$approvePaymentResponse = $adyen->approvePayment( $params );
+		if ( $approvePaymentResponse->isSuccessful() ) {
+			Logger::info(
+				"Network Token Payment Captured: " . json_encode( $approvePaymentResponse->getRawResponse() )
+			);
+		} else {
+			Logger::info(
+				"Network Token Payment Capture Failed: " . json_encode( $approvePaymentResponse->getRawResponse() )
+			);
 		}
 	}
 }

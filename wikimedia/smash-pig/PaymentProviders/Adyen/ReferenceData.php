@@ -253,10 +253,10 @@ class ReferenceData {
 
 	/**
 	 * @param string $method Adyen's 'Payment Method'
-	 * @param string $variant Adyen's 'Payment Method Variant'
+	 * @param string|null $variant Adyen's 'Payment Method Variant'
 	 * @return array first entry is our payment_method, second is our payment_submethod
 	 */
-	public static function decodePaymentMethod( $method, $variant ): array {
+	public static function decodePaymentMethod( string $method, ?string $variant ): array {
 		// First check the suffixed methods
 		foreach ( self::$suffixMethods as $suffix => $ourMethod ) {
 			if ( str_ends_with( $method, '_' . $suffix ) ) {

@@ -89,6 +89,7 @@ class PaymentProvider implements IGetLatestPaymentStatusProvider, ICancelablePay
 			$response = DlocalRefundPaymentResponseFactory::fromRawResponse( $result );
 			if ( $response->getGatewayTxnId() ) {
 				$response->setGatewayRefundId( $response->getGatewayTxnId() );
+				$response->setBackendProcessorReversalId( $response->getGatewayTxnId() );
 			}
 			return $response;
 		} catch ( ApiException $apiException ) {

@@ -55,7 +55,7 @@
         "ext-curl": "*",
         "ext-pdo": "*",
         "php": ">=8.2",
-        "phpmailer/phpmailer": "^6",
+        "phpmailer/phpmailer": "^7",
         "predis/predis": "^1|^2|^3",
         "symfony/http-foundation": "^5|^6",
         "symfony/yaml": "^4|^5|^6|^7",
@@ -71,7 +71,7 @@
     	"php-parallel-lint/php-parallel-lint": "^1.2",
     	"phpunit/phpunit": "^9",
     	"ext-sqlite3": "*",
-    	"mediawiki/mediawiki-codesniffer": "^46.0"
+    	"mediawiki/mediawiki-codesniffer": "^51.0"
     },
     "scripts": {
     	"fix": "phpcbf",

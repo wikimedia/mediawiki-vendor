@@ -417,7 +417,10 @@ class PaymentProvider implements
 			if ( $response->isSuccessful() ) {
 				if ( isset( $detail['id'] ) ) {
 					$response->setGatewayRefundId( $detail['id'] );
+					$response->setPaymentOrchestratorReversalId( $detail['id'] );
 				}
+				// PayPal's own refund ID, as it appears in PayPal's settlement files
+				$response->setBackendProcessorReversalId( $detail['details']['refundId'] ?? null );
 			} else {
 				// look message from status history and add to error message
 				if ( isset( $detail['statusHistory'] ) && !empty( $detail['statusHistory'][0]['processorResponse']['message'] ) ) {

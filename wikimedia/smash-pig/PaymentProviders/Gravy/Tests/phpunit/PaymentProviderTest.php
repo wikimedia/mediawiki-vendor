@@ -227,6 +227,9 @@ class PaymentProviderTest extends BaseGravyTestCase {
 			$response );
 		$this->assertEquals( $responseBody['amount'] / 100, $response->getAmount() );
 		$this->assertEquals( $responseBody['id'], $response->getGatewayRefundId() );
+		$this->assertEquals( $responseBody['id'], $response->getPaymentOrchestratorReversalId() );
+		$this->assertEquals( 'refund_xYqd43gySMtori', $response->getBackendProcessorReversalId() );
+		$this->assertEquals( 'refund_xYqd43gySMtori', $response->getPaymentServiceRefundId() );
 		$this->assertEquals( $responseBody['transaction_id'], $response->getGatewayParentId() );
 		$this->assertEquals( $responseBody['currency'], $response->getCurrency() );
 		$this->assertEquals( $responseBody['reason'], $response->getReason() );

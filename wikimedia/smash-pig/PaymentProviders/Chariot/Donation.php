@@ -164,6 +164,10 @@ class Donation {
 		return ( $this->getDonorAdvisedFundData() && !$this->isMatchingGift() );
 	}
 
+	public function getEffectiveDate(): string {
+		return (string)$this->getValue( 'effective_date' );
+	}
+
 	public function getPlatformName(): string {
 		return (string)( $this->donation['platform']['name'] ?? '' );
 	}

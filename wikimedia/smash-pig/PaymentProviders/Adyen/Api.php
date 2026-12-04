@@ -243,6 +243,46 @@ class Api {
 	}
 
 	/**
+	 * Uses the rest API to charge a network token that we hold ourselves (for example
+	 * one created by another processor) as a subscription charge with no donor present.
+	 *
+	 * @param array $params
+	 * amount, currency, order_id, processor_contact_id, network_token, expiry_month,
+	 * expiry_year, holder_name, network_payment_reference, optional brand
+	 * @return array
+	 * @throws \SmashPig\Core\ApiException
+	 * @link https://docs.adyen.com/online-payments/network-tokenization#manage-network-tokens-yourself
+	 */
+	#[ApiOperationAttribute( ApiOperation::AUTHORIZE )]
+	public function createPaymentFromNetworkToken( array $params ): array {
+		return $this->timedCall( __FUNCTION__, function () use ( $params ) {
+			$restParams = [
+				'amount' => $this->getArrayAmount( $params ),
+				'reference' => $params['order_id'],
+				'merchantAccount' => $this->account,
+				'paymentMethod' => [
+					'type' => 'networkToken',
+					'number' => $params['network_token'],
+					'expiryMonth' => $params['expiry_month'],
+					'expiryYear' => $params['expiry_year'],
+					'holderName' => $params['holder_name'],
+					// networkTxReference from the response to the first payment
+					'networkPaymentReference' => $params['network_payment_reference'],
+				],
+				'shopperReference' => $params['processor_contact_id'],
+				'shopperInteraction' => static::RECURRING_SHOPPER_INTERACTION,
+				'recurringProcessingModel' => static::RECURRING_MODEL_SUBSCRIPTION,
+				'additionalData' => [ 'manualCapture' => true ],
+			];
+			if ( !empty( $params['brand'] ) ) {
+				$restParams['paymentMethod']['brand'] = $params['brand'];
+			}
+			$result = $this->makeRestApiCall( $restParams, 'payments', 'POST' );
+			return $result['body'];
+		} );
+	}
+
+	/**
 	 * Uses the rest API to create a bank transfer payment from the
 	 * Component web integration. Handles NL (iDEAL 2.0) and CZ bank transfer.
 	 *

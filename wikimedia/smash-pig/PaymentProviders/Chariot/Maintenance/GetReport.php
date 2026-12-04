@@ -441,7 +441,8 @@ class GetReport extends MaintenanceBase {
 			'settled_currency' => $settledCurrency,
 			'settlement_batch_reference' => $depositObject->getSettlementBatchReference(),
 			'settled_date' => $depositObject->getSettledAt(),
-			'date' => $depositObject->getCreatedAt(),
+			// effective_date is expected from Dec 2026 - created_at is the fallback for older files.
+			'date' => $donationObject->getEffectiveDate() ?: $depositObject->getCreatedAt(),
 			'original_fee_amount' => $donationObject->getOriginalFeeAmountRounded(),
 			'original_net_amount' => $donationObject->getOriginalNetAmountRounded(),
 			'original_total_amount' => $donationObject->getOriginalTotalAmountRounded(),
