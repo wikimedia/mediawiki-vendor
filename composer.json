@@ -94,7 +94,7 @@
 		"symfony/mime": "7.4.24",
 		"symfony/polyfill-php84": "1.43.0",
 		"symfony/polyfill-php85": "1.44.0",
-		"symfony/polyfill-php86": "1.43.0",
+		"symfony/polyfill-php86": "1.44.1",
 		"symfony/process": "7.4.24",
 		"symfony/property-access": "7.4.24",
 		"symfony/property-info": "7.4.24",
