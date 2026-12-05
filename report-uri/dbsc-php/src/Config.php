@@ -51,7 +51,21 @@ final class Config
 		 * @var list<ScopeRule>
 		 */
 		public readonly array $scopeSpecification = [],
+		/**
+		 * Seconds past {@see $cookieMaxAgeSeconds} for which {@see DbscServer::boundCookieMatches()}
+		 * still accepts a bound-cookie value (current or immediately-previous). The cookie's
+		 * Max-Age only limits the
+		 * browser; the server enforces the same lifetime itself so a stolen cookie cannot be
+		 * replayed after it. The leeway absorbs a request that left the browser just before the
+		 * cookie expired there. Range 0–60.
+		 */
+		public readonly int $cookieExpiryLeewaySeconds = 30,
 	) {
+		if ($cookieExpiryLeewaySeconds < 0 || $cookieExpiryLeewaySeconds > 60) {
+			throw new \InvalidArgumentException(
+				'DBSC: cookieExpiryLeewaySeconds must be between 0 and 60.',
+			);
+		}
 		if ($challengeTtlSeconds <= $cookieMaxAgeSeconds) {
 			throw new \InvalidArgumentException(
 				'DBSC: challengeTtlSeconds must exceed cookieMaxAgeSeconds, else the browser\'s '

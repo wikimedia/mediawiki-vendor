@@ -118,8 +118,13 @@ final class Binding
 	 * false so the proactive seed challenge is re-advertised until its next refresh re-issues it
 	 * under the current code, challengeAdvertised defaults false so the seed is delivered once more
 	 * (a harmless duplicate at worst), and the challenge overlap is empty until the next
-	 * reactive-403 rotation populates it. That is a graceful, fail-closed default, never a lockout
-	 * and never a fail-open. Every field that was required stays strictly type-checked.
+	 * reactive-403 rotation populates it. That is a graceful, fail-closed default and never a
+	 * fail-open. One exception to "graceful": a record with no cookieIssuedAt (written by v0.1.2
+	 * or earlier) falls back to createdAt, so {@see DbscServer::boundCookieMatches()} treats its
+	 * current cookie as expired once the session is older than the cookie lifetime. Such a
+	 * session is terminated once by the enforcement gate and the user signs in again; the
+	 * alternative would leave a cookie with no known issue time valid indefinitely. Every field
+	 * that was required stays strictly type-checked.
 	 *
 	 * @throws CorruptStateException
 	 */

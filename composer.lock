@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "10553f397e1d3685481bb5cb80a3349d",
+    "content-hash": "cf335e0748fc5abefa33b7894cbb5ca1",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -4346,16 +4346,16 @@
         },
         {
             "name": "report-uri/dbsc-php",
-            "version": "v0.2.1",
+            "version": "v0.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/report-uri/dbsc-php.git",
-                "reference": "b373198fbc02e936a9cb8a0238e0c38b38f17041"
+                "reference": "0b666fca50f3af586b5f79b102018b760fb07bd6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/report-uri/dbsc-php/zipball/b373198fbc02e936a9cb8a0238e0c38b38f17041",
-                "reference": "b373198fbc02e936a9cb8a0238e0c38b38f17041",
+                "url": "https://api.github.com/repos/report-uri/dbsc-php/zipball/0b666fca50f3af586b5f79b102018b760fb07bd6",
+                "reference": "0b666fca50f3af586b5f79b102018b760fb07bd6",
                 "shasum": ""
             },
             "require": {
@@ -4393,8 +4393,8 @@
                 "issues": "https://github.com/report-uri/dbsc-php/issues",
                 "source": "https://github.com/report-uri/dbsc-php"
             },
-            "time": "2026-08-20T18:27:08+00:00",
-            "published-time": "2026-08-20T18:27:56+00:00"
+            "time": "2026-11-30T22:47:30+00:00",
+            "published-time": "2026-11-30T22:47:52+00:00"
         },
         {
             "name": "ruflin/elastica",

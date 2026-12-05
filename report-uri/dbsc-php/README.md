@@ -71,6 +71,8 @@ if ($mustCheck && !$dbsc->boundCookieMatches($binding, $ctx)) {
 }
 ```
 
+`boundCookieMatches()` enforces the bound cookie's lifetime on the server, not just in the browser. The cookie's `Max-Age` only limits the browser, so the current value is refused once `cookieMaxAgeSeconds` plus `cookieExpiryLeewaySeconds` (default 30, range 0–60) has passed since it was issued, whether or not a refresh has happened. A stolen cookie therefore stops working within `cookieMaxAgeSeconds` plus the leeway of being issued, even if the real browser is idle or offline and never refreshes. The immediately-previous value gets the same leeway past its own expiry.
+
 Enforce on document loads **and** on subresources past the registration grace — *not* document-only, which would let a stolen cookie exfiltrate via XHR within the cookie lifetime. Skip the gate on the `/dbsc/*` endpoints themselves.
 
 ### `refresh()` failure contract
