@@ -2278,6 +2278,7 @@ return array(
     'Webauthn\\Url' => $vendorDir . '/web-auth/webauthn-lib/src/Url.php',
     'Webauthn\\UsernameNormalizer' => $vendorDir . '/web-auth/webauthn-lib/src/UsernameNormalizer.php',
     'Webauthn\\Util\\Base64' => $vendorDir . '/web-auth/webauthn-lib/src/Util/Base64.php',
+    'Webauthn\\Util\\CoseAlgorithmIdentifier' => $vendorDir . '/web-auth/webauthn-lib/src/Util/CoseAlgorithmIdentifier.php',
     'Webauthn\\Util\\CoseSignatureFixer' => $vendorDir . '/web-auth/webauthn-lib/src/Util/CoseSignatureFixer.php',
     'Webauthn\\Util\\CredentialRecordConverter' => $vendorDir . '/web-auth/webauthn-lib/src/Util/CredentialRecordConverter.php',
     'Wikimedia\\Assert\\Assert' => $vendorDir . '/wikimedia/assert/src/Assert.php',
