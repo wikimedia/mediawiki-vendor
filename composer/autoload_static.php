@@ -5845,6 +5845,7 @@ class ComposerStaticInit_mediawiki_vendor
         'Webauthn\\Url' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/Url.php',
         'Webauthn\\UsernameNormalizer' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/UsernameNormalizer.php',
         'Webauthn\\Util\\Base64' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/Util/Base64.php',
+        'Webauthn\\Util\\CoseAlgorithmIdentifier' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/Util/CoseAlgorithmIdentifier.php',
         'Webauthn\\Util\\CoseSignatureFixer' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/Util/CoseSignatureFixer.php',
         'Webauthn\\Util\\CredentialRecordConverter' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/Util/CredentialRecordConverter.php',
         'Wikimedia\\Assert\\Assert' => __DIR__ . '/..' . '/wikimedia/assert/src/Assert.php',
