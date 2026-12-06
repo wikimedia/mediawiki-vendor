@@ -6444,6 +6444,7 @@ return array(
     'Wikimedia\\Zest\\Zest' => $vendorDir . '/wikimedia/zest-css/src/Zest.php',
     'Wikimedia\\Zest\\ZestFunc' => $vendorDir . '/wikimedia/zest-css/src/ZestFunc.php',
     'Wikimedia\\Zest\\ZestInst' => $vendorDir . '/wikimedia/zest-css/src/ZestInst.php',
+    'Wikimedia\\Zest\\ZestJQ' => $vendorDir . '/wikimedia/zest-css/src/ZestJQ.php',
     'getID3' => $vendorDir . '/james-heinrich/getid3/getid3/getid3.php',
     'getID3_cached_dbm' => $vendorDir . '/james-heinrich/getid3/getid3/extension.cache.dbm.php',
     'getID3_cached_mysql' => $vendorDir . '/james-heinrich/getid3/getid3/extension.cache.mysql.php',
