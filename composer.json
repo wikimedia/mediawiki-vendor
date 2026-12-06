@@ -16,7 +16,7 @@
 		"php": ">=8.3.0",
 		"composer-plugin-api": "^2.0",
 		"bacon/bacon-qr-code": "3.1.1",
-		"brick/math": "0.18.0",
+		"brick/math": "1.0.0",
 		"christian-riesen/base32": "2.0.1",
 		"composer/ca-bundle": "1.6.1",
 		"composer/semver": "3.6.0",
