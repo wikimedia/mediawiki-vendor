@@ -24,7 +24,7 @@
 		"firebase/php-jwt": "7.0.2",
 		"guzzlehttp/guzzle": "7.17.2",
 		"guzzlehttp/promises": "2.6.2",
-		"guzzlehttp/psr7": "2.13.6",
+		"guzzlehttp/psr7": "2.13.7",
 		"jakobo/hotp-php": "2.0.0",
 		"justinrainbow/json-schema": "5.3.4",
 		"lcobucci/jwt": "4.1.5",
