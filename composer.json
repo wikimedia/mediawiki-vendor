@@ -23,7 +23,7 @@
 		"doctrine/lexer": "3.0.3",
 		"egulias/email-validator": "4.0.5",
 		"endroid/qr-code": "6.0.9",
-		"firebase/php-jwt": "7.0.3",
+		"firebase/php-jwt": "7.2.2",
 		"guzzlehttp/guzzle": "7.17.2",
 		"guzzlehttp/promises": "2.6.2",
 		"guzzlehttp/psr7": "2.13.6",
