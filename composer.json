@@ -20,7 +20,7 @@
 		"christian-riesen/base32": "2.0.1",
 		"composer/semver": "3.5.2",
 		"dasprid/enum": "1.0.7",
-		"doctrine/lexer": "3.0.1",
+		"doctrine/lexer": "3.0.3",
 		"egulias/email-validator": "4.0.4",
 		"endroid/qr-code": "6.0.9",
 		"firebase/php-jwt": "7.0.3",
