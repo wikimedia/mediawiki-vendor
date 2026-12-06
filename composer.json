@@ -51,7 +51,7 @@
 		"league/uri": "7.10.1",
 		"league/uri-components": "7.10.1",
 		"league/uri-interfaces": "7.10.1",
-		"maxmind-db/reader": "1.13.1",
+		"maxmind-db/reader": "1.15.0",
 		"maxmind/web-service-common": "0.11.1",
 		"mck89/peast": "1.18.3",
 		"monolog/monolog": "3.13.0",

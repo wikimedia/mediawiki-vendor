@@ -72,3 +72,6 @@ wikimedia/codex/i18n/
 
 # DBSC package
 report-uri/dbsc-php/_test/
+
+# Don't need the PHP extension code
+maxmind-db/reader/ext/
