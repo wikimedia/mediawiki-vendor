@@ -124,15 +124,10 @@ class getid3_midi extends getid3_handler
 						$eventid = count($MIDIevents[$tracknumber]);
 					}
 					$deltatime = 0;
-					for ($i = 0; $i < 4; $i++) {
+					do {
 						$deltatimebyte = ord(substr($trackdata, $eventsoffset++, 1));
 						$deltatime = ($deltatime << 7) + ($deltatimebyte & 0x7F);
-						if ($deltatimebyte & 0x80) {
-							// another byte follows
-						} else {
-							break;
-						}
-					}
+					} while ($deltatimebyte & 0x80);
 					$CumulativeDeltaTime += $deltatime;
 					$TicksAtCurrentBPM   += $deltatime;
 					$MIDIevents[$tracknumber][$eventid]['deltatime'] = $deltatime;
@@ -191,7 +186,13 @@ class getid3_midi extends getid3_handler
 					} elseif (($MIDIevents[$tracknumber][$eventid]['eventid'] == 0x0F) && ($MIDIevents[$tracknumber][$eventid]['channel'] == 0x0F)) {
 
 						$METAeventCommand = ord(substr($trackdata, $eventsoffset++, 1));
-						$METAeventLength  = ord(substr($trackdata, $eventsoffset++, 1));
+						// Decode length "expressed as a variable length value" according to
+						// https://ccrma.stanford.edu/~craig/14q/midifile/MidiFileFormat.html
+						$METAeventLength = 0;
+						do {
+							$vLengthByte = ord(substr($trackdata, $eventsoffset++, 1));
+							$METAeventLength = ($METAeventLength << 7) + ($vLengthByte & 0x7F);
+						} while ($vLengthByte & 0x80);
 						$METAeventData    = substr($trackdata, $eventsoffset, $METAeventLength);
 						$eventsoffset += $METAeventLength;
 						switch ($METAeventCommand) {

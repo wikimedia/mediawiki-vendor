@@ -43,7 +43,7 @@
 		"guzzlehttp/psr7": "2.13.6",
 		"hartman/vtt-vivid": "1.0.3",
 		"jakobo/hotp-php": "2.2.0",
-		"james-heinrich/getid3": "1.9.28",
+		"james-heinrich/getid3": "1.9.29",
 		"justinrainbow/json-schema": "6.16.0",
 		"lcobucci/jwt": "5.6.2",
 		"league/event": "3.0.3",
