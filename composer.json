@@ -23,7 +23,7 @@
 		"endroid/qr-code": "5.1.0",
 		"guzzlehttp/guzzle": "7.17.2",
 		"guzzlehttp/promises": "2.6.2",
-		"guzzlehttp/psr7": "2.13.6",
+		"guzzlehttp/psr7": "2.13.7",
 		"jakobo/hotp-php": "2.0.0",
 		"justinrainbow/json-schema": "5.3.4",
 		"liuggio/statsd-php-client": "1.0.18",
