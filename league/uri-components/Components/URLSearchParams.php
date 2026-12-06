@@ -17,7 +17,11 @@ use ArgumentCountError;
 use BackedEnum;
 use Closure;
 use Countable;
+use DateTimeImmutable;
+use DateTimeInterface;
+use DateTimeZone;
 use Deprecated;
+use Exception;
 use Iterator;
 use IteratorAggregate;
 use League\Uri\Contracts\QueryInterface;
@@ -27,14 +31,18 @@ use League\Uri\Contracts\UriException;
 use League\Uri\Contracts\UriInterface;
 use League\Uri\Exceptions\SyntaxError;
 use League\Uri\KeyValuePair\Converter;
+use League\Uri\Occurrence;
 use League\Uri\QueryString;
 use League\Uri\StringCoercionMode;
+use League\Uri\TypeConverter;
 use League\Uri\Uri;
 use League\Uri\UriString;
 use Psr\Http\Message\UriInterface as Psr7UriInterface;
 use Stringable;
+use UnitEnum;
 use Uri\Rfc3986\Uri as Rfc3986Uri;
 use Uri\WhatWg\Url as WhatWgUrl;
+use ValueError;
 
 use function array_is_list;
 use function array_key_exists;
@@ -50,7 +58,7 @@ use function is_iterable;
 use function is_object;
 use function is_scalar;
 use function iterator_to_array;
-use function spl_object_hash;
+use function spl_object_id;
 use function str_starts_with;
 use function substr;
 
@@ -241,14 +249,14 @@ final class URLSearchParams implements Countable, IteratorAggregate, UriComponen
         $pairs = [];
         foreach ($yieldParameters($data) as $name => $value) {
             if (is_object($data)) {
-                $id = spl_object_hash($data);
+                $id = spl_object_id($data);
                 if (!array_key_exists($id, $recursive)) {
                     $recursive[$id] = 1;
                 }
             }
 
             if (is_object($value)) {
-                $id = spl_object_hash($value);
+                $id = spl_object_id($value);
                 if (array_key_exists($id, $recursive)) {
                     return [];
                 }
@@ -427,6 +435,125 @@ final class URLSearchParams implements Countable, IteratorAggregate, UriComponen
         );
     }
 
+    private function getValue(int|string $key, Occurrence $occurrence): ?string
+    {
+        $key = (string) $key;
+
+        return match ($occurrence) {
+            Occurrence::First => $this->first($key),
+            Occurrence::Last => $this->last($key),
+        };
+    }
+
+    public function string(int|string $key, ?string $default = null, Occurrence $occurrence = Occurrence::First): ?string
+    {
+        return TypeConverter::toString($this->getValue($key, $occurrence)) ?? $default;
+    }
+
+    public function strings(int|string $key, ?string $default = null): array
+    {
+        return TypeConverter::toStrings($this->getAll((string) $key), $default);
+    }
+
+    public function integer(int|string $key, ?int $default = null, Occurrence $occurrence = Occurrence::First): ?int
+    {
+        return TypeConverter::toInteger($this->getValue($key, $occurrence)) ?? $default;
+    }
+
+    /**
+     * @return array<int>
+     */
+    public function integers(int|string $key, ?int $default = null): array
+    {
+        return TypeConverter::toIntegers($this->getAll((string) $key), $default);
+    }
+
+    public function float(int|string $key, ?float $default = null, Occurrence $occurrence = Occurrence::First): ?float
+    {
+        return TypeConverter::toFloat($this->getValue($key, $occurrence)) ?? $default;
+    }
+
+    /**
+     * @return array<float>
+     */
+    public function floats(int|string $key, ?float $default = null): array
+    {
+        return TypeConverter::toFloats($this->getAll((string) $key), $default);
+    }
+
+    public function boolean(int|string $key, ?bool $default = null, Occurrence $occurrence = Occurrence::First): ?bool
+    {
+        return TypeConverter::toBoolean($this->get((string) $key)) ?? $default;
+    }
+
+    /**
+     * @return array<bool>
+     */
+    public function booleans(int|string $key, ?bool $default = null): array
+    {
+        return TypeConverter::toBooleans($this->getAll((string) $key), $default);
+    }
+
+    /**
+     * @param class-string<UnitEnum> $enumClass
+     */
+    public function enum(int|string $key, string $enumClass, ?UnitEnum $default = null, Occurrence $occurrence = Occurrence::First): ?UnitEnum
+    {
+        null === $default || $default instanceof $enumClass || throw new ValueError('The default value must be an instance of '.$enumClass.'; '.get_debug_type($default).' given.');
+
+        return TypeConverter::toEnum($this->getValue($key, $occurrence), $enumClass) ?? $default;
+    }
+
+    /**
+     * @param class-string<UnitEnum> $enumClass
+     *
+     * @return array<UnitEnum>
+     */
+    public function enums(int|string $key, string $enumClass, ?UnitEnum $default = null): array
+    {
+        return TypeConverter::toEnums($this->getAll((string) $key), $enumClass, $default);
+    }
+
+    /**
+     * @param non-empty-string $format
+     *
+     * @throws Exception
+     */
+    public function date(
+        int|string $key,
+        string $format,
+        DateTimeZone|string $timezone = 'UTC',
+        ?DateTimeInterface $default = null,
+        Occurrence $occurrence = Occurrence::First
+    ): ?DateTimeImmutable {
+        return TypeConverter::toDateTimeImmutable($this->getValue($key, $occurrence), $format, $timezone) ?? (
+            null !== $default && !$default instanceof DateTimeImmutable
+                ? DateTimeImmutable::createFromInterface($default)
+                : null
+        );
+    }
+
+    /**
+     * @param non-empty-string $format
+     *
+     * @throws Exception
+     *
+     * @return array<DateTimeImmutable>
+     */
+    public function dates(
+        int|string $key,
+        string $format,
+        DateTimeZone|string $timezone = 'UTC',
+        ?DateTimeInterface $default = null,
+    ): array {
+        return TypeConverter::toDateTimeImmutables(
+            values: $this->getAll((string) $key),
+            format: $format,
+            timezone: $timezone,
+            default: $default,
+        );
+    }
+
     /**
      * Tells whether the instance has some parameters.
      */
@@ -453,6 +580,8 @@ final class URLSearchParams implements Countable, IteratorAggregate, UriComponen
 
     /**
      * Returns the total number of search parameter entries.
+     *
+     * @return int<0, max>
      */
     public function size(): int
     {
@@ -566,7 +695,7 @@ final class URLSearchParams implements Countable, IteratorAggregate, UriComponen
     /**
      * Sorts all key/value pairs contained in this object in place and returns undefined.
      *
-     * The sort order is according to Unicode code points of the keys. This method
+     * The sort order is according to UTF-16 code units of the keys. This method
      * uses a stable sorting algorithm (i.e. the relative order between
      * key/value pairs with equal keys will be preserved).
      */
