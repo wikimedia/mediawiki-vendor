@@ -3592,6 +3592,7 @@ return array(
     'Wikimedia\\Zest\\Zest' => $vendorDir . '/wikimedia/zest-css/src/Zest.php',
     'Wikimedia\\Zest\\ZestFunc' => $vendorDir . '/wikimedia/zest-css/src/ZestFunc.php',
     'Wikimedia\\Zest\\ZestInst' => $vendorDir . '/wikimedia/zest-css/src/ZestInst.php',
+    'Wikimedia\\Zest\\ZestJQ' => $vendorDir . '/wikimedia/zest-css/src/ZestJQ.php',
     'jakobo\\HOTP\\HOTP' => $vendorDir . '/jakobo/hotp-php/src/HOTP.php',
     'jakobo\\HOTP\\HOTPResult' => $vendorDir . '/jakobo/hotp-php/src/HOTPResult.php',
     'lessc' => $vendorDir . '/wikimedia/less.php/lessc.inc.php',
