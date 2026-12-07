@@ -70,6 +70,10 @@ class ComposerStaticInit_mediawiki_vendor
             'ValueParsers\\' => 13,
             'ValueFormatters\\' => 16,
         ),
+        'U' =>
+        array (
+            'UtfNormal\\' => 10,
+        ),
         'S' =>
         array (
             'Symfony\\Polyfill\\Php86\\' => 23,
@@ -352,6 +356,10 @@ class ComposerStaticInit_mediawiki_vendor
         array (
             0 => __DIR__ . '/..' . '/data-values/common/src/ValueFormatters',
             1 => __DIR__ . '/..' . '/data-values/interfaces/src/ValueFormatters',
+        ),
+        'UtfNormal\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/wikimedia/utfnormal/src',
         ),
         'Symfony\\Polyfill\\Php86\\' =>
         array (

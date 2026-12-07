@@ -1,37 +1,26 @@
 <?php
+declare( strict_types = 1 );
+
 /**
  * Unicode normalization routines
  *
- * Copyright © 2004 Brion Vibber <brion@pobox.com>
+ * Copyright © 2004 Brooke Vibber <bvibber@pobox.com>
  * https://www.mediawiki.org/
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along
- * with this program; if not, write to the Free Software Foundation, Inc.,
- * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
- * http://www.gnu.org/copyleft/gpl.html
- *
+ * @license GPL-2.0-or-later
  * @file
- * @ingroup UtfNormal\UtfNormal
  */
 namespace UtfNormal;
 
+use IntlBreakIterator;
+use IntlChar;
 use Normalizer;
 
 /**
  * @defgroup UtfNormal UtfNormal
  */
 
-define( 'NORMALIZE_INTL', function_exists( 'normalizer_normalize' ) );
+define( 'NORMALIZE_INTL', function_exists( 'normalizer_normalize' ) && !defined( 'PHPUNIT_UTFNORMAL_TESTSUITE' ) );
 
 /**
  * Unicode normalization routines for working with UTF-8 strings.
@@ -77,8 +66,87 @@ class Validator {
 	public static $utfCheckNFC;
 
 	/**
+	 * @var string|null
+	 */
+	public static $utfIsolatedCombiningRegex;
+
+	/**
+	 * @var string|null
+	 */
+	public static $nativeUtfCombiningClassRegex;
+
+	/**
+	 * Load the data exposed by PHP if necessary
+	 */
+	public static function loadDataNative() {
+		// @phan-suppress-next-line MediaWikiNoIssetIfDefined
+		if ( !isset( self::$nativeUtfCombiningClassRegex ) ) {
+			$chars = '';
+			// Compute this information based on what's exposed by PHP, instead of using
+			// $utfCombiningClass, to ensure that we have data based on the same version of Unicode.
+			// @phan-suppress-next-line PhanPluginUseReturnValueInternalKnown
+			IntlChar::enumCharTypes( static function ( int $start, int $end, int $name ) use ( &$chars ) {
+				// Scan all characters in categories that may have a nonzero combining class
+				if (
+					$name === IntlChar::CHAR_CATEGORY_NON_SPACING_MARK ||
+					$name === IntlChar::CHAR_CATEGORY_COMBINING_SPACING_MARK
+				) {
+					for ( $c = $start; $c <= $end; $c++ ) {
+						// Check if it actually has a nonzero combining class
+						if ( IntlChar::getCombiningClass( $c ) !== 0 ) {
+							$chars .= IntlChar::chr( $c );
+						}
+					}
+				}
+			} );
+			self::$nativeUtfCombiningClassRegex = "/[$chars]{30,}/u";
+		}
+	}
+
+	/**
+	 * Wrapper for normalizer_normalize() that avoids worst-case quadratic performance on long
+	 * sequences of combining characters, at the cost of some extra checks in the common case.
+	 *
+	 * This is only needed for native normalization, as our implementation does not have this
+	 * worst case (but is otherwise much slower).
+	 */
+	public static function normalizerNormalize( string $string, int $form ): string|false {
+		self::loadDataNative();
+
+		// Skip if input does not contain a long sequence of combining characters
+		// (the length of 30 matches https://unicode.org/reports/tr15/#Stream_Safe_Text_Format)
+		// @phan-suppress-next-line PhanPluginInvalidPregRegex
+		$result = preg_match( self::$nativeUtfCombiningClassRegex, $string );
+		if ( $result === false ) {
+			// Invalid UTF-8, same behavior as normalizer_normalize
+			return false;
+		}
+		if ( $result === 0 ) {
+			return normalizer_normalize( $string, $form );
+		}
+
+		// Pre-sort long sequences of combining characters using bucket sort to avoid worst-case
+		// in insertion sort used by the underlying ICU library
+		// @phan-suppress-next-line PhanPluginInvalidPregRegex
+		$string = preg_replace_callback( self::$nativeUtfCombiningClassRegex, static function ( $match ) {
+			$buckets = [];
+			$iter = IntlBreakIterator::createCodePointInstance();
+			$iter->setText( $match[0] );
+			foreach ( $iter->getPartsIterator() as $c ) {
+				$cc = IntlChar::getCombiningClass( $c );
+				$buckets[$cc] ??= '';
+				$buckets[$cc] .= $c;
+			}
+			ksort( $buckets );
+			return implode( '', $buckets );
+		}, $string );
+		return normalizer_normalize( $string, $form );
+	}
+
+	/**
 	 * The ultimate convenience function! Clean up invalid UTF-8 sequences,
-	 * and convert to normal form C, canonical composition.
+	 * and convert to normal form C, canonical composition, then clean up
+	 * isolated combining characters.
 	 *
 	 * Fast return for pure ASCII strings; some lesser optimizations for
 	 * strings containing only known-good characters. Not as fast as toNFC().
@@ -88,37 +156,37 @@ class Validator {
 	 */
 	public static function cleanUp( $string ) {
 		if ( NORMALIZE_INTL ) {
+			if ( !preg_match( '/[\x00-\x08\x0b\x0c\x0e-\x1f\x80-\xff]/', $string ) ) {
+				return $string;
+			}
 			$string = self::replaceForNativeNormalize( $string );
-			$norm = normalizer_normalize( $string, Normalizer::FORM_C );
-			// T303790 - Can be simplified (remove === null) check when support >= PHP 8.1
-			if ( $norm === null || $norm === false ) {
-				# normalizer_normalize will either return false or null
-				# (depending on which doc you read) if invalid utf8 string.
+			$norm = self::normalizerNormalize( $string, Normalizer::FORM_C );
+			if ( $norm === false ) {
+				# normalizer_normalize will return false if invalid utf8 string.
 				# quickIsNFCVerify cleans up invalid sequences.
-				#
-				# < PHP 8.1
-				# https://github.com/php/php-src/blob/PHP-8.0.17/ext/intl/normalizer/normalizer_normalize.c
-				# >= PHP 8.1
-				# https://www.php.net/manual/en/normalizer.normalize.php says return false
-				# https://github.com/php/php-src/blob/PHP-8.1.0/ext/intl/normalizer/normalizer_normalize.c
-				# Changed in https://github.com/php/php-src/commit/5dc995df375571489d9149fdccf258c0bd123317
-
 				if ( self::quickIsNFCVerify( $string ) ) {
 					# if that's true, the string is actually already normal.
+					# (and doesn't have any combining characters, so we can
+					# skip looking for isolated combining characters)
 					return $string;
 				} else {
 					# Now we are valid but non-normal
-					return normalizer_normalize( $string, Normalizer::FORM_C );
+					$norm = self::normalizerNormalize( $string, Normalizer::FORM_C );
 				}
-			} else {
-				return $norm;
 			}
+			$norm = self::prependIsolatedCombining( $norm );
+			return $norm;
 		} elseif ( self::quickIsNFCVerify( $string ) ) {
 			# Side effect -- $string has had UTF-8 errors cleaned up.
 			return $string;
 		} else {
-			return self::NFC( $string );
+			return self::prependIsolatedCombining( self::NFC( $string ) );
 		}
+	}
+
+	public static function prependIsolatedCombining( string $string ): string {
+		self::loadData();
+		return preg_replace( self::$utfIsolatedCombiningRegex, "\u{25CC}", $string );
 	}
 
 	/**
@@ -131,7 +199,7 @@ class Validator {
 	 */
 	public static function toNFC( $string ) {
 		if ( NORMALIZE_INTL ) {
-			return normalizer_normalize( $string, Normalizer::FORM_C );
+			return self::normalizerNormalize( $string, Normalizer::FORM_C );
 		} elseif ( self::quickIsNFC( $string ) ) {
 			return $string;
 		} else {
@@ -148,7 +216,7 @@ class Validator {
 	 */
 	public static function toNFD( $string ) {
 		if ( NORMALIZE_INTL ) {
-			return normalizer_normalize( $string, Normalizer::FORM_D );
+			return self::normalizerNormalize( $string, Normalizer::FORM_D );
 		} elseif ( preg_match( '/[\x80-\xff]/', $string ) ) {
 			return self::NFD( $string );
 		} else {
@@ -166,7 +234,7 @@ class Validator {
 	 */
 	public static function toNFKC( $string ) {
 		if ( NORMALIZE_INTL ) {
-			return normalizer_normalize( $string, Normalizer::FORM_KC );
+			return self::normalizerNormalize( $string, Normalizer::FORM_KC );
 		} elseif ( preg_match( '/[\x80-\xff]/', $string ) ) {
 			return self::NFKC( $string );
 		} else {
@@ -184,7 +252,7 @@ class Validator {
 	 */
 	public static function toNFKD( $string ) {
 		if ( NORMALIZE_INTL ) {
-			return normalizer_normalize( $string, Normalizer::FORM_KD );
+			return self::normalizerNormalize( $string, Normalizer::FORM_KD );
 		} elseif ( preg_match( '/[\x80-\xff]/', $string ) ) {
 			return self::NFKD( $string );
 		} else {
@@ -196,6 +264,7 @@ class Validator {
 	 * Load the basic composition data if necessary
 	 */
 	public static function loadData() {
+		// @phan-suppress-next-line MediaWikiNoIssetIfDefined
 		if ( !isset( self::$utfCombiningClass ) ) {
 			require_once __DIR__ . '/UtfNormalData.inc';
 		}
@@ -252,216 +321,25 @@ class Validator {
 	 * @return bool
 	 */
 	public static function quickIsNFCVerify( &$string ) {
-		# Screen out some characters that eg won't be allowed in XML
-		$string = preg_replace( '/[\x00-\x08\x0b\x0c\x0e-\x1f]/', Constants::UTF8_REPLACEMENT, $string );
+		$string = self::replaceForNativeNormalize( self::scrubUtf8( $string ) );
+		return self::quickIsNFC( $string );
+	}
 
-		# ASCII is always valid NFC!
-		# If we're only ever given plain ASCII, we can avoid the overhead
-		# of initializing the decomposition tables by skipping out early.
-		if ( !preg_match( '/[\x80-\xff]/', $string ) ) {
-			return true;
+	/**
+	 * Replace each maximal subpart of an ill-formed UTF-8 sequence with U+FFFD.
+	 *
+	 * @param string $string
+	 * @return string valid UTF-8
+	 */
+	private static function scrubUtf8( string $string ): string {
+		if ( mb_check_encoding( $string, 'UTF-8' ) ) {
+			return $string;
 		}
-
-		static $checkit = null, $tailBytes = null, $utfCheckOrCombining = null;
-		if ( !isset( $checkit ) ) {
-			# Load/build some scary lookup tables...
-			self::loadData();
-
-			$utfCheckOrCombining = array_merge( self::$utfCheckNFC, self::$utfCombiningClass );
-
-			# Head bytes for sequences which we should do further validity checks
-			$checkit = array_flip( array_map( 'chr',
-				[ 0xc0, 0xc1, 0xe0, 0xed, 0xef,
-					0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0xf5, 0xf6, 0xf7,
-					0xf8, 0xf9, 0xfa, 0xfb, 0xfc, 0xfd, 0xfe, 0xff ] ) );
-
-			# Each UTF-8 head byte is followed by a certain
-			# number of tail bytes.
-			$tailBytes = [];
-			for ( $n = 0; $n < 256; $n++ ) {
-				if ( $n < 0xc0 ) {
-					$remaining = 0;
-				} elseif ( $n < 0xe0 ) {
-					$remaining = 1;
-				} elseif ( $n < 0xf0 ) {
-					$remaining = 2;
-				} elseif ( $n < 0xf8 ) {
-					$remaining = 3;
-				} elseif ( $n < 0xfc ) {
-					$remaining = 4;
-				} elseif ( $n < 0xfe ) {
-					$remaining = 5;
-				} else {
-					$remaining = 0;
-				}
-				$tailBytes[chr( $n )] = $remaining;
-			}
-		}
-
-		# Chop the text into pure-ASCII and non-ASCII areas;
-		# large ASCII parts can be handled much more quickly.
-		# Don't chop up Unicode areas for punctuation, though,
-		# that wastes energy.
-		$matches = [];
-		preg_match_all(
-			'/([\x00-\x7f]+|[\x80-\xff][\x00-\x40\x5b-\x5f\x7b-\xff]*)/',
-			$string, $matches );
-
-		$looksNormal = true;
-		$base = 0;
-		$replace = [];
-		foreach ( $matches[1] as $str ) {
-			$chunk = strlen( $str );
-
-			if ( $str[0] < "\x80" ) {
-				# ASCII chunk: guaranteed to be valid UTF-8
-				# and in normal form C, so skip over it.
-				$base += $chunk;
-				continue;
-			}
-
-			# We'll have to examine the chunk byte by byte to ensure
-			# that it consists of valid UTF-8 sequences, and to see
-			# if any of them might not be normalized.
-
-			# Since PHP is not the fastest language on earth, some of
-			# this code is a little ugly with inner loop optimizations.
-
-			$head = '';
-			# Counting down is faster. I'm *so* sorry.
-			$len = $chunk + 1;
-
-			for ( $i = -1; --$len; ) {
-				$remaining = $tailBytes[$c = $str[++$i]];
-				if ( $remaining ) {
-					# UTF-8 head byte!
-					$sequence = $head = $c;
-					do {
-						# Look for the defined number of tail bytes...
-						if ( --$len && ( $c = $str[++$i] ) >= "\x80" && $c < "\xc0" ) {
-							# Legal tail bytes are nice.
-							$sequence .= $c;
-						} elseif ( $len === 0 ) {
-							# Premature end of string!
-							# Drop a replacement character into output to
-							# represent the invalid UTF-8 sequence.
-							$replace[] = [ Constants::UTF8_REPLACEMENT,
-								$base + $i + 1 - strlen( $sequence ),
-								strlen( $sequence ) ];
-							break 2;
-						} else {
-							# Illegal tail byte; abandon the sequence.
-							$replace[] = [ Constants::UTF8_REPLACEMENT,
-								$base + $i - strlen( $sequence ),
-								strlen( $sequence ) ];
-							# Back up and reprocess this byte; it may itself
-							# be a legal ASCII or UTF-8 sequence head.
-							--$i;
-							++$len;
-							continue 2;
-						}
-					} while ( --$remaining );
-
-					if ( isset( $checkit[$head] ) ) {
-						# Do some more detailed validity checks, for
-						# invalid characters and illegal sequences.
-						if ( $head == "\xed" ) {
-							# 0xed is relatively frequent in Korean, which
-							# abuts the surrogate area, so we're doing
-							# this check separately to speed things up.
-
-							if ( $sequence >= Constants::UTF8_SURROGATE_FIRST ) {
-								# Surrogates are legal only in UTF-16 code.
-								# They are totally forbidden here in UTF-8
-								# utopia.
-								$replace[] = [ Constants::UTF8_REPLACEMENT,
-									$base + $i + 1 - strlen( $sequence ),
-									strlen( $sequence ) ];
-								$head = '';
-								continue;
-							}
-						} else {
-							# Slower, but rarer checks...
-							$n = ord( $head );
-							if (
-								# "Overlong sequences" are those that are syntactically
-								# correct but use more UTF-8 bytes than are necessary to
-								# encode a character. Naïve string comparisons can be
-								# tricked into failing to see a match for an ASCII
-								# character, for instance, which can be a security hole
-								# if lists of excluded characters are being used.
-								( $n < 0xc2 && $sequence <= Constants::UTF8_OVERLONG_A )
-								|| ( $n == 0xe0 && $sequence <= Constants::UTF8_OVERLONG_B )
-								|| ( $n == 0xf0 && $sequence <= Constants::UTF8_OVERLONG_C )
-
-								# U+FFFE and U+FFFF are explicitly forbidden in Unicode.
-								|| ( $n == 0xef &&
-									( $sequence == Constants::UTF8_FFFE )
-									|| ( $sequence == Constants::UTF8_FFFF ) )
-
-								# Unicode has been limited to 21 bits; longer
-								# sequences are not allowed.
-								|| ( $n >= 0xf0 && $sequence > Constants::UTF8_MAX )
-							) {
-								$replace[] = [ Constants::UTF8_REPLACEMENT,
-									$base + $i + 1 - strlen( $sequence ),
-									strlen( $sequence ) ];
-								$head = '';
-								continue;
-							}
-						}
-					}
-
-					if ( isset( $utfCheckOrCombining[$sequence] ) ) {
-						# If it's NO or MAYBE, we'll have to rip
-						# the string apart and put it back together.
-						# That's going to be mighty slow.
-						$looksNormal = false;
-					}
-
-					# The sequence is legal!
-					$head = '';
-				} elseif ( $c < "\x80" ) {
-					# ASCII byte.
-					$head = '';
-				} elseif ( $c < "\xc0" ) {
-					# Illegal tail bytes
-					if ( $head == '' ) {
-						# Out of the blue!
-						$replace[] = [ Constants::UTF8_REPLACEMENT, $base + $i, 1 ];
-					} else {
-						# Don't add if we're continuing a broken sequence;
-						# we already put a replacement character when we looked
-						# at the broken sequence.
-						$replace[] = [ '', $base + $i, 1 ];
-					}
-				} else {
-					# Miscellaneous freaks.
-					$replace[] = [ Constants::UTF8_REPLACEMENT, $base + $i, 1 ];
-					$head = '';
-				}
-			}
-			$base += $chunk;
-		}
-		if ( count( $replace ) ) {
-			# There were illegal UTF-8 sequences we need to fix up.
-			$out = '';
-			$last = 0;
-			foreach ( $replace as $rep ) {
-				list( $replacement, $start, $length ) = $rep;
-				if ( $last < $start ) {
-					$out .= substr( $string, $last, $start - $last );
-				}
-				$out .= $replacement;
-				$last = $start + $length;
-			}
-			if ( $last < strlen( $string ) ) {
-				$out .= substr( $string, $last );
-			}
-			$string = $out;
-		}
-
-		return $looksNormal;
+		$prev = mb_substitute_character();
+		mb_substitute_character( 0xfffd );
+		$string = mb_scrub( $string, 'UTF-8' );
+		mb_substitute_character( $prev );
+		return $string;
 	}
 
 	# These take a string and run the normalization on them, without
@@ -501,6 +379,7 @@ class Validator {
 	 * @return string
 	 */
 	public static function NFKD( $string ) {
+		// @phan-suppress-next-line MediaWikiNoIssetIfDefined
 		if ( !isset( self::$utfCompatibilityDecomp ) ) {
 			require_once __DIR__ . '/UtfNormalDataK.inc';
 		}
@@ -645,9 +524,8 @@ class Validator {
 		$startChar = '';
 		$combining = '';
 
-		// Optim: ord() ignores everything after the first byte
-		$x1 = ord( Constants::UTF8_HANGUL_VBASE );
-		$x2 = ord( Constants::UTF8_HANGUL_TEND );
+		$x1 = ord( Constants::UTF8_HANGUL_VBASE[0] );
+		$x2 = ord( Constants::UTF8_HANGUL_TEND[0] );
 		for ( $i = 0; $i < $len; $i++ ) {
 			$c = $string[$i];
 			$n = ord( $c );
@@ -673,8 +551,7 @@ class Validator {
 			if ( $n > 0x80 && isset( self::$utfCombiningClass[$c] ) ) {
 				# A combining char; see what we can do with it
 				$class = self::$utfCombiningClass[$c];
-				// TODO: Is refusing falsey $startChar (e.g. '0') intentional here?
-				if ( $startChar &&
+				if ( $startChar !== '' &&
 					$lastClass < $class &&
 					$class > 0 &&
 					isset( self::$utfCanonicalComp[$pair] )

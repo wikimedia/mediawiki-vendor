@@ -1,34 +1,24 @@
 <?php
+declare( strict_types = 1 );
+
 namespace UtfNormal;
 
 use InvalidArgumentException;
 
 /**
+ * Copyright © 2004 Brooke Vibber <bvibber@pobox.com>
+ * https://www.mediawiki.org/
+ *
+ * @license GPL-2.0-or-later
+ * @file
+ */
+
+/**
  * Some of these functions are adapted from places in MediaWiki.
  * Should probably merge them for consistency.
  *
- * Copyright © 2004 Brion Vibber <brion@pobox.com>
- * https://www.mediawiki.org/
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along
- * with this program; if not, write to the Free Software Foundation, Inc.,
- * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
- * http://www.gnu.org/copyleft/gpl.html
- *
- * @file
  * @ingroup UtfNormal
  */
-
 class Utils {
 	/**
 	 * Return UTF-8 sequence for a given Unicode code point.
@@ -41,6 +31,16 @@ class Utils {
 		// In PHP 7.2, mb_chr is buggy when $codepoint is 0 (null byte)
 		if ( $codepoint === 0 ) {
 			return "\u{0000}";
+		}
+		// In PHP >=7.4, mb_chr fails when $codepoint is in surrogate range
+		// U+D800 - U+DBFF / U+DC00 - U+DFFF
+		if ( $codepoint >= 0xD800 && $codepoint <= 0xDFFF ) {
+			// UTF-8 encoding of the codepoint, the hard way.
+			return (
+				chr( 0xED ) .
+				chr( 0x80 | ( ( $codepoint >> 6 ) & 0x3F ) ) .
+				chr( 0x80 | ( $codepoint & 0x3F ) )
+			);
 		}
 		$char = mb_chr( $codepoint );
 		if ( $char === false ) {
@@ -76,9 +76,9 @@ class Utils {
 	 *
 	 * @param string $str UTF-8 string.
 	 * @return string
-	 * @private
+	 * @private Used in tests
 	 */
-	private static function utf8ToHexSequence( $str ) {
+	public static function utf8ToHexSequence( $str ) {
 		$buf = '';
 		foreach ( preg_split( '//u', $str, -1, PREG_SPLIT_NO_EMPTY ) as $cp ) {
 			$buf .= sprintf( '%04x ', mb_ord( $cp ) );
