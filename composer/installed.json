@@ -8726,17 +8726,17 @@
         },
         {
             "name": "wikimedia/parsoid",
-            "version": "v0.25.0-a5",
-            "version_normalized": "0.25.0.0-alpha5",
+            "version": "v0.25.0-a6",
+            "version_normalized": "0.25.0.0-alpha6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-services-parsoid.git",
-                "reference": "f4f1d4679956d6d7326fd2712ab97a3d7b4bf63e"
+                "reference": "82aa4e8fbe44eeb78e2d78da15f7fdc9d3dcf16f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-services-parsoid/zipball/f4f1d4679956d6d7326fd2712ab97a3d7b4bf63e",
-                "reference": "f4f1d4679956d6d7326fd2712ab97a3d7b4bf63e",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-services-parsoid/zipball/82aa4e8fbe44eeb78e2d78da15f7fdc9d3dcf16f",
+                "reference": "82aa4e8fbe44eeb78e2d78da15f7fdc9d3dcf16f",
                 "shasum": ""
             },
             "require": {
@@ -8756,7 +8756,7 @@
                 "wikimedia/json-codec": "^5.0.0",
                 "wikimedia/object-factory": "^6.0.0 || ^7.0.0",
                 "wikimedia/remex-html": "^5.1.0 || ^6.0.0",
-                "wikimedia/utfnormal": "^4.0",
+                "wikimedia/utfnormal": "^4.0 || ^5.0.0",
                 "wikimedia/wikipeg": "^6.0.0",
                 "wikimedia/zest-css": "^4.1.0"
             },
@@ -8780,7 +8780,8 @@
                 "ext-excimer": "Needed to support flamegraphs in parse.php",
                 "ext-readline": "Needed to support repl.php"
             },
-            "time": "2026-11-27T15:11:50+00:00",
+            "time": "2026-12-02T17:58:56+00:00",
+            "published-time": "2026-12-07T11:17:35+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -8806,7 +8807,7 @@
             ],
             "support": {
                 "irc": "irc://irc.libera.chat/mediawiki-parsoid",
-                "source": "https://github.com/wikimedia/mediawiki-services-parsoid/tree/v0.25.0-a5",
+                "source": "https://github.com/wikimedia/mediawiki-services-parsoid/tree/v0.25.0-a6",
                 "wiki": "https://www.mediawiki.org/wiki/Parsoid"
             },
             "install-path": "../wikimedia/parsoid"

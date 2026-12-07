@@ -697,6 +697,29 @@ class DOMDataUtils {
 		self::setShadowInfoIfModified( $node, $name, $val, $origVal, $skipOrig );
 	}
 
+	public static function getAttrFromDataMw(
+		DataMw $dataMw, string $key, bool $keep
+	): ?DataMwAttrib {
+		$arr = $dataMw->attribs ?? [];
+		$i = false;
+		foreach ( $arr as $k => $a ) {
+			$txt = $a->getKeyString();
+			if ( $txt === $key ) {
+				$i = $k;
+				break;
+			}
+		}
+		if ( $i === false ) {
+			return null;
+		}
+		$ret = $arr[$i];
+		if ( !$keep && !isset( $ret->value['html'] ) ) {
+			array_splice( $arr, $i, 1 );
+			$dataMw->attribs = $arr;
+		}
+		return $ret;
+	}
+
 	/**
 	 * Removes the `data-*` attribute from a node, and migrates the data to the
 	 * given DomPageBundle. Generates a unique id but attempts to keep user defined ids.
@@ -868,6 +891,15 @@ class DOMDataUtils {
 			'Conflicting options: discardDataParsoid and keepTmp are both enabled.' );
 
 		$options['serializeNewEmptyDp'] = $bag->serializeNewEmptyDp;
+
+		// Special handling for data-mw.
+		// (a) now that DataMw is a class type, we should never actually
+		//     have "invalid" data mw objects in practice;
+		// (b) eventually we can remove support for output content version
+		//    older than 999.x.
+		$options['storeDmwInPb'] = !empty( $options['storeInPageBundle'] ) &&
+			// The pagebundle didn't have data-mw before 999.x
+			Semver::satisfies( $options['outputContentVersion'] ?? '0.0.0', '^999.0.0' );
 
 		// Set the "storage options"
 		$codec = self::getCodec( $node );
@@ -1657,17 +1689,17 @@ class DOMDataUtils {
 					return null;
 				}
 
-				if ( $storeInPageBundle && !self::hasInlineRichAttributes( $node ) ) {
-					// PB -> PB but no local data, leave page bundle as-is and return.
-
-					// FIXME: we *should* only need to copy entries from the source
-					// page bundle to the destination page bundle, but we don't know
-					// which ones they are.  If we initialized the destination page
-					// bundle from the source page bundle this wouldn't be an issue
-					// and we could `return null` here.
-					//
-					// return null;
-				}
+				// if ( $storeInPageBundle && !self::hasInlineRichAttributes( $node ) ) {
+				// 	// PB -> PB but no local data, leave page bundle as-is and return.
+				//
+				// 	// FIXME: we *should* only need to copy entries from the source
+				// 	// page bundle to the destination page bundle, but we don't know
+				// 	// which ones they are.  If we initialized the destination page
+				// 	// bundle from the source page bundle this wouldn't be an issue
+				// 	// and we could `return null` here.
+				// 	//
+				// 	// return null;
+				// }
 			}
 
 			// Inline -> PB or PB -> PB/Inline
@@ -1791,16 +1823,6 @@ class DOMDataUtils {
 			}
 		}
 
-		// Special handling for data-mw.
-		// (a) now that DataMw is a class type, we should never actually
-		//     have "invalid" data mw objects in practice;
-		// (b) eventually we can remove support for output content version
-		//    older than 999.x.
-
-		$storeDmwInPb = $storeInPageBundle &&
-			// The pagebundle didn't have data-mw before 999.x
-			Semver::satisfies( $options['outputContentVersion'] ?? '0.0.0', '^999.0.0' );
-
 		$dmw = $nodeData->mw;
 		if ( $dmw !== null ) {
 			if ( $dmw instanceof DataMw ) {
@@ -1810,7 +1832,7 @@ class DOMDataUtils {
 				// Unwrap the array wrapper added by getNodeData
 				$dmw = $dmw[0];
 			}
-		} elseif ( $storeDmwInPb ) {
+		} elseif ( $options['storeDmwInPb'] ) {
 			// Force a load of data-mw to migrate it from
 			// an inline-attribute to the pagebundle.
 			self::loadRichAttributes( $node, "data-mw" );
@@ -1818,7 +1840,7 @@ class DOMDataUtils {
 		}
 
 		if ( $dmw !== null ) {
-			if ( $storeDmwInPb ) {
+			if ( $options['storeDmwInPb'] ) {
 				$pbData ??= new stdClass;
 				$pbData->mw = $dmw;
 			} else {

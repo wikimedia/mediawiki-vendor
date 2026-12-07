@@ -116,8 +116,9 @@ class ParserPipelineFactory {
 				[ 'nodeName' => 'th', 'action' => [ TableFixups::class, 'handleTableCellTemplates' ] ],
 			],
 			'runFilters' => [
-				[ DOMProcessorPipelineFilter::class, "hasLists" ],
-				[ DOMProcessorPipelineFilter::class, "hasTemplates" ]
+				// FIXME: Env::HAS_ENCAPSULATED_TEMPLATES is added late
+				// [ DOMProcessorPipelineFilter::class, "hasLists" ],
+				// [ DOMProcessorPipelineFilter::class, "hasEncapsulatedTemplates" ]
 			]
 		],
 		'dedupe-styles' => [
@@ -133,7 +134,7 @@ class ParserPipelineFactory {
 				// If so, we need a different filter than this one. If not, we should
 				// update the regression test that exercises this functionality.
 				//
-				// DOMProcessorPipelineFilter::hasTemplates( ... )
+				// DOMProcessorPipelineFilter::hasEncapsulatedTemplates( ... )
 			]
 		],
 		// Strip marker metas -- removes left over marker metas (ex: metas
