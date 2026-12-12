@@ -24,7 +24,7 @@
 		"egulias/email-validator": "4.0.5",
 		"endroid/qr-code": "6.0.9",
 		"firebase/php-jwt": "7.2.2",
-		"guzzlehttp/guzzle": "7.17.2",
+		"guzzlehttp/guzzle": "7.18.0",
 		"guzzlehttp/promises": "2.6.2",
 		"guzzlehttp/psr7": "2.13.7",
 		"jakobo/hotp-php": "2.2.0",
