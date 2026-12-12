@@ -60,6 +60,7 @@
 		"symfony/polyfill-php85": "1.44.0",
 		"symfony/property-access": "7.4.24",
 		"symfony/property-info": "7.4.24",
+		"symfony/serializer": "7.4.25",
 		"symfony/string": "7.4.24",
 		"symfony/type-info": "7.4.24",
 		"symfony/uid": "7.4.21",
