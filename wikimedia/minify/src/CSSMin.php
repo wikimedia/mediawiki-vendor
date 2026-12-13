@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 /**
  * Copyright 2010 Trevor Parscal <tparscal@wikimedia.org>
  *
@@ -98,10 +100,10 @@ class CSSMin {
 
 				// Skip fully-qualified and protocol-relative URLs and data URIs
 				if (
-					strpos( $url, '//' ) === 0 ||
+					str_starts_with( $url, '//' ) ||
 					parse_url( $url, PHP_URL_SCHEME )
 				) {
-					break;
+					continue;
 				}
 
 				// Strip trailing anchors - T115436
@@ -111,7 +113,7 @@ class CSSMin {
 
 					// '#some-anchors' is not a file
 					if ( $url === '' ) {
-						break;
+						continue;
 					}
 				}
 
@@ -356,7 +358,7 @@ class CSSMin {
 	 * @return bool
 	 */
 	protected static function isRemoteUrl( $maybeUrl ) {
-		return strpos( $maybeUrl, '//' ) === 0 || parse_url( $maybeUrl, PHP_URL_SCHEME );
+		return str_starts_with( $maybeUrl, '//' ) || parse_url( $maybeUrl, PHP_URL_SCHEME );
 	}
 
 	/**
@@ -410,7 +412,7 @@ class CSSMin {
 			$base = "https://placeholder.invalid$base";
 		}
 		// Net_URL2::resolve() doesn't allow for protocol-relative URLs, but we want to.
-		$isProtoRelative = strpos( $base, '//' ) === 0;
+		$isProtoRelative = str_starts_with( $base, '//' );
 		if ( $isProtoRelative ) {
 			$base = "https:$base";
 		}
