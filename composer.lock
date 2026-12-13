@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c047aea34d92ece3b32ccdc53f977ca2",
+    "content-hash": "17414e33b6bc345730e79e910ab41f6e",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3558,34 +3558,34 @@
         },
         {
             "name": "wikimedia/minify",
-            "version": "2.9.0",
+            "version": "2.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-libs-Minify.git",
-                "reference": "244bbb0c0acf0c1679078cc87cbc95c79ad9f33f"
+                "reference": "7539202113c2531d28f432864ede6e8e7d95e103"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-libs-Minify/zipball/244bbb0c0acf0c1679078cc87cbc95c79ad9f33f",
-                "reference": "244bbb0c0acf0c1679078cc87cbc95c79ad9f33f",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-libs-Minify/zipball/7539202113c2531d28f432864ede6e8e7d95e103",
+                "reference": "7539202113c2531d28f432864ede6e8e7d95e103",
                 "shasum": ""
             },
             "require": {
                 "ext-fileinfo": "*",
-                "ext-json": "*",
                 "ext-mbstring": "*",
                 "pear/net_url2": "~2.2.2",
-                "php": ">=7.4.3"
+                "php": ">=8.1"
             },
             "require-dev": {
-                "mediawiki/mediawiki-codesniffer": "46.0.0",
-                "mediawiki/mediawiki-phan-config": "0.15.1",
-                "mediawiki/minus-x": "1.1.3",
-                "ockcyp/covers-validator": "1.6.0",
+                "mck89/peast": "^1.16",
+                "mediawiki/mediawiki-codesniffer": "52.0.0",
+                "mediawiki/mediawiki-phan-config": "0.20.0",
+                "mediawiki/minus-x": "2.0.1",
+                "ockcyp/covers-validator": "1.7.0",
                 "php-parallel-lint/php-console-highlighter": "1.0.0",
                 "php-parallel-lint/php-parallel-lint": "1.4.0",
-                "phpunit/phpunit": "9.6.21",
-                "wikimedia/testing-access-wrapper": "~3.0.0"
+                "phpunit/phpunit": "10.5.63",
+                "wikimedia/testing-access-wrapper": "~4.0.0"
             },
             "type": "library",
             "autoload": {
@@ -3621,10 +3621,10 @@
             "description": "Minification of JavaScript code and CSS stylesheets.",
             "homepage": "https://gerrit.wikimedia.org/g/mediawiki/libs/Minify",
             "support": {
-                "source": "https://github.com/wikimedia/mediawiki-libs-Minify/tree/2.9.0"
+                "source": "https://github.com/wikimedia/mediawiki-libs-Minify/tree/2.13.0"
             },
-            "time": "2025-03-26T17:40:22+00:00",
-            "published-time": "2025-03-26T18:15:39+00:00"
+            "time": "2026-12-13T01:13:35+00:00",
+            "published-time": "2026-12-13T15:28:43+00:00"
         },
         {
             "name": "wikimedia/normalized-exception",
