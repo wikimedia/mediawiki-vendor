@@ -8552,17 +8552,17 @@
         },
         {
             "name": "wikimedia/minify",
-            "version": "2.12.0",
-            "version_normalized": "2.12.0.0",
+            "version": "2.13.0",
+            "version_normalized": "2.13.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-libs-Minify.git",
-                "reference": "fdf9a3f31f21e17fddfbe079a9c62bafb96f3265"
+                "reference": "7539202113c2531d28f432864ede6e8e7d95e103"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-libs-Minify/zipball/fdf9a3f31f21e17fddfbe079a9c62bafb96f3265",
-                "reference": "fdf9a3f31f21e17fddfbe079a9c62bafb96f3265",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-libs-Minify/zipball/7539202113c2531d28f432864ede6e8e7d95e103",
+                "reference": "7539202113c2531d28f432864ede6e8e7d95e103",
                 "shasum": ""
             },
             "require": {
@@ -8582,7 +8582,8 @@
                 "phpunit/phpunit": "10.5.63",
                 "wikimedia/testing-access-wrapper": "~4.0.0"
             },
-            "time": "2026-09-22T14:28:26+00:00",
+            "time": "2026-12-13T01:13:35+00:00",
+            "published-time": "2026-12-13T15:28:43+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -8618,7 +8619,7 @@
             "description": "Minification of JavaScript code and CSS stylesheets.",
             "homepage": "https://gerrit.wikimedia.org/g/mediawiki/libs/Minify",
             "support": {
-                "source": "https://github.com/wikimedia/mediawiki-libs-Minify/tree/2.12.0"
+                "source": "https://github.com/wikimedia/mediawiki-libs-Minify/tree/2.13.0"
             },
             "install-path": "../wikimedia/minify"
         },

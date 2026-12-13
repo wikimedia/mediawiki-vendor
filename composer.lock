@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "19afb37352bb12f4944c821cb2a994d0",
+    "content-hash": "cc01625f74faf8d5b962ca900000e419",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1926,12 +1926,12 @@
             "version": "v2.2.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thecodedrift/hotp-php.git",
+                "url": "https://github.com/theCodeDrift/hotp-php.git",
                 "reference": "c776b60d6d8d9b02f809732a09763c2b94ec6fef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thecodedrift/hotp-php/zipball/c776b60d6d8d9b02f809732a09763c2b94ec6fef",
+                "url": "https://api.github.com/repos/theCodeDrift/hotp-php/zipball/c776b60d6d8d9b02f809732a09763c2b94ec6fef",
                 "reference": "c776b60d6d8d9b02f809732a09763c2b94ec6fef",
                 "shasum": ""
             },
@@ -8290,16 +8290,16 @@
         },
         {
             "name": "wikimedia/minify",
-            "version": "2.12.0",
+            "version": "2.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-libs-Minify.git",
-                "reference": "fdf9a3f31f21e17fddfbe079a9c62bafb96f3265"
+                "reference": "7539202113c2531d28f432864ede6e8e7d95e103"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-libs-Minify/zipball/fdf9a3f31f21e17fddfbe079a9c62bafb96f3265",
-                "reference": "fdf9a3f31f21e17fddfbe079a9c62bafb96f3265",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-libs-Minify/zipball/7539202113c2531d28f432864ede6e8e7d95e103",
+                "reference": "7539202113c2531d28f432864ede6e8e7d95e103",
                 "shasum": ""
             },
             "require": {
@@ -8353,10 +8353,10 @@
             "description": "Minification of JavaScript code and CSS stylesheets.",
             "homepage": "https://gerrit.wikimedia.org/g/mediawiki/libs/Minify",
             "support": {
-                "source": "https://github.com/wikimedia/mediawiki-libs-Minify/tree/2.12.0"
+                "source": "https://github.com/wikimedia/mediawiki-libs-Minify/tree/2.13.0"
             },
-            "time": "2026-09-22T14:28:26+00:00",
-            "published-time": "2026-09-22T14:44:03+00:00"
+            "time": "2026-12-13T01:13:35+00:00",
+            "published-time": "2026-12-13T15:28:43+00:00"
         },
         {
             "name": "wikimedia/normalized-exception",
