@@ -124,5 +124,13 @@
 	},
 	"scripts": {
 		"test": "parallel-lint --exclude composer/autoload_static.php --exclude symfony/console/Attribute/AsCommand.php --exclude symfony/polyfill-php83/bootstrap81.php ."
+	},
+	"extra": {
+		"merge-plugin": {
+			"include": [
+				"extensions/*/composer.json"
+			],
+			"merge-dev": false
+		}
 	}
 }

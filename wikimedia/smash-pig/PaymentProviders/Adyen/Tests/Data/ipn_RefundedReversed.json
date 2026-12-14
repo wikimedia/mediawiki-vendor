@@ -1,0 +1,22 @@
+{
+  "live": "false",
+  "notificationItems": [
+    {
+      "NotificationRequestItem": {
+        "amount": {
+          "currency": "EUR",
+          "value": 1000
+        },
+        "eventCode": "REFUNDED_REVERSED",
+        "eventDate": "2021-01-01T01:00:00+01:00",
+        "merchantAccountCode": "WikimediaDonations",
+        "merchantReference": "12345.6",
+        "originalReference": "9913140798220028",
+        "paymentMethod": "mc",
+        "pspReference": "YOUR_PSP_REFERENCE",
+        "reason": "test_AUTHORISATION_1",
+        "success": "true"
+      }
+    }
+  ]
+}

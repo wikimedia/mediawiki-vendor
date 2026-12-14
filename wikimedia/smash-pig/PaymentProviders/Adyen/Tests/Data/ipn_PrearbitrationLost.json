@@ -1,0 +1,27 @@
+{
+  "live": "true",
+  "notificationItems": [
+    {
+      "NotificationRequestItem": {
+        "additionalData": {
+          "metadata.type": "web_pay",
+          "metadata.link_id": "111111",
+          "arn": "ACQUIRER_REFERENCE_NUMBER",
+          "metadata.company": "abc"
+        },
+        "amount": {
+          "currency": "EUR",
+          "value": 1000
+        },
+        "eventCode": "PREARBITRATION_LOST",
+        "eventDate": "2021-01-01T01:00:00+01:00",
+        "merchantAccountCode": "WikimediaDonations",
+        "merchantReference": "12345.6",
+        "paymentMethod": "visa",
+        "pspReference": "YOUR_PSP_REFERENCE",
+        "reason": "Other Fraud-Card Absent Environment",
+        "success": "true"
+      }
+    }
+  ]
+}

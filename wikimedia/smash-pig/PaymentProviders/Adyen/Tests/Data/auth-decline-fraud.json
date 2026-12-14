@@ -1,0 +1,51 @@
+{
+  "additionalData": {
+    "avsResult": "0 Unknown",
+    "retry.attempt2.avsResultRaw": null,
+    "retry.attempt2.rawResponse": "83 : Fraud\/Security",
+    "retry.attempt1.avsResultRaw": null,
+    "networkTxReference": "ABCD4JF333330",
+    "refusalReasonRaw": "83 : Fraud\/Security",
+    "retry.attempt2.networkTokenOffered": "false",
+    "acquirerAccountCode": "AdyenMasterCard_US_WF_12345_TestAccount_US",
+    "retry.attempt2.responseCode": "Refused",
+    "retry.attempt2.acquirerAccount": "AdyenMasterCard_US_WF_12345_TestAccount_US",
+    "acquirerReference": "633502777774",
+    "retry.attempt1.networkTokenOffered": "false",
+    "fraudResultType": "GREEN",
+    "isCardCommercial": "true",
+    "fraudManualReview": "false",
+    "PaymentAccountReference": "5001ABCDEF5EN1S00TV0GHI1KSLRT",
+    "retry.attempt1.acquirerAccount": "AdyenMasterCard_US_WF_12345_TestAccount_US",
+    "retry.attempt1.acquirer": "AdyenMasterCard_US_WF_12345",
+    "authorisationMid": "230202001430566",
+    "retry.attempt2.acquirer": "AdyenMasterCard_US_WF_12345",
+    "issuerCountry": "PR",
+    "cvcResult": "0 Unknown",
+    "retry.attempt1.responseCode": "Refused",
+    "merchantAdviceCode": "01 : New account information available",
+    "refusalCodeRaw": "83",
+    "retry.attempt2.shopperInteraction": "Ecommerce",
+    "retry.attempt1.rawResponse": "83 : Fraud\/Security",
+    "retry.attempt1.shopperInteraction": "Ecommerce",
+    "cardFunction": "Commercial",
+    "transactionLinkId": "A2bC7DEfGhGvoQz0ekLPHA",
+    "acquirerCode": "AdyenMasterCard_US_WF_12345",
+    "networkProcessingMode": "auth"
+  },
+  "fraudResult": {
+    "accountScore": 0,
+    "results": [
+      {
+        "accountScore": 0,
+        "checkId": 82,
+        "name": "CustomFieldCheck"
+      }
+    ]
+  },
+  "pspReference": "DP3RFCPPL67DG969",
+  "refusalReason": "Refused",
+  "resultCode": "Refused",
+  "refusalReasonCode": "2",
+  "merchantReference": "255732586.1"
+}

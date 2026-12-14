@@ -6,7 +6,9 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'PHPQueue' => array($vendorDir . '/coderkungfu/php-queue/src'),
     'Less' => array($vendorDir . '/wikimedia/less.php/lib'),
+    'Clio' => array($vendorDir . '/clio/clio/src'),
     'CSSMin' => array($vendorDir . '/wikimedia/minify/src'),
     '' => array($vendorDir . '/wikimedia/cssjanus/src'),
 );

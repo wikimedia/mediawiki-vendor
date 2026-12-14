@@ -1,0 +1,97 @@
+{
+    "name": "wikimedia/smash-pig",
+    "description": "The open source PHP flexible payments library and frontend/backend mediator.",
+    "keywords": ["payments", "donations"],
+    "homepage": "https://www.mediawiki.org/wiki/Fundraising_Tech/SmashPig",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Katie Horn",
+            "email": "khorn@wikimedia.org"
+        },
+        {
+            "name": "Matthew Walker",
+            "email": "mwalker@wikimedia.org"
+        },
+        {
+            "name": "Adam Roses Wight",
+            "email": "awight@wikimedia.org"
+        },
+        {
+            "name": "Elliott Eggleston",
+            "email": "eeggleston@wikimedia.org"
+        },
+        {
+            "name": "Maggie Epps",
+            "email": "mepps@wikimedia.org"
+        },
+        {
+            "name": "Jack Gleeson",
+            "email": "jgleeson@wikimedia.org"
+        },
+        {
+            "name": "Christine Stone",
+            "email": "cstone@wikimedia.org"
+        },
+        {
+            "name": "Andrew Russell Green",
+            "email": "agreen@wikimedia.org"
+        },
+        {
+            "name": "Wenjun Fan",
+            "email": "wfan@wikimedia.org"
+        },
+        {
+            "name": "Damilare Adedoyin",
+            "email": "dadedoyin@wikimedia.org"
+        },
+        {
+            "name": "Eileen McNaughton",
+            "email": "emcnaughton@wikimedia.org"
+        }
+    ],
+    "require": {
+        "coderkungfu/php-queue": "^1.0",
+        "ext-curl": "*",
+        "ext-pdo": "*",
+        "php": ">=8.2",
+        "phpmailer/phpmailer": "^7",
+        "predis/predis": "^1|^2|^3",
+        "symfony/http-foundation": "^5|^6",
+        "symfony/yaml": "^4|^5|^6|^7",
+        "psr/cache": "^3.0",
+        "psr/log": "^1|^2|^3",
+        "psr/container": "~1.0 || ~2.0",
+        "corneltek/getoptionkit": "^2.5",
+        "lcobucci/jwt": "^5",
+        "brick/money": "^0.10.3",
+        "phpseclib/phpseclib": "~3"
+    },
+    "require-dev": {
+    	"php-parallel-lint/php-parallel-lint": "^1.2",
+    	"phpunit/phpunit": "^9",
+    	"ext-sqlite3": "*",
+    	"mediawiki/mediawiki-codesniffer": "^51.0"
+    },
+    "scripts": {
+    	"fix": "phpcbf",
+    	"test": [
+    		"parallel-lint . --exclude vendor",
+    		"[ ! -f phpunit.xml ] || phpunit",
+    		"phpcs -p -s"
+    	]
+    },
+    "autoload": {
+        "psr-4": {
+            "SmashPig\\": "./"
+        }
+    },
+    "config": {
+      "platform": {
+        "php": "8.2.26"
+      },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

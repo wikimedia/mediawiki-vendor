@@ -1,0 +1,27 @@
+mutation RefundPayment($input: RefundTransactionInput!) {
+  refundTransaction(input: $input) {
+    refund{
+      id
+      legacyId
+      createdAt
+      amount {
+       value
+       currencyCode
+      }
+      orderId
+      status
+      details {
+        ... on PayPalRefundDetails {
+          refundId
+        }
+      }
+      statusHistory {
+        ... on SettlementDeclinedEvent {
+		  processorResponse {
+			message
+		  }
+	   }
+	  }
+    }
+  }
+}
