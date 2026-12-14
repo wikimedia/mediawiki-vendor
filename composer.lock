@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cc01625f74faf8d5b962ca900000e419",
+    "content-hash": "bf90559ae706479771772576755dd13d",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -8461,16 +8461,16 @@
         },
         {
             "name": "wikimedia/parsoid",
-            "version": "v0.25.0-a6",
+            "version": "v0.25.0-a7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-services-parsoid.git",
-                "reference": "82aa4e8fbe44eeb78e2d78da15f7fdc9d3dcf16f"
+                "reference": "2996f9d6b6c0b2325d4bfaa9ac889227b33541ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-services-parsoid/zipball/82aa4e8fbe44eeb78e2d78da15f7fdc9d3dcf16f",
-                "reference": "82aa4e8fbe44eeb78e2d78da15f7fdc9d3dcf16f",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-services-parsoid/zipball/2996f9d6b6c0b2325d4bfaa9ac889227b33541ce",
+                "reference": "2996f9d6b6c0b2325d4bfaa9ac889227b33541ce",
                 "shasum": ""
             },
             "require": {
@@ -8538,11 +8538,11 @@
             ],
             "support": {
                 "irc": "irc://irc.libera.chat/mediawiki-parsoid",
-                "source": "https://github.com/wikimedia/mediawiki-services-parsoid/tree/v0.25.0-a6",
+                "source": "https://github.com/wikimedia/mediawiki-services-parsoid/tree/v0.25.0-a7",
                 "wiki": "https://www.mediawiki.org/wiki/Parsoid"
             },
-            "time": "2026-12-02T17:58:56+00:00",
-            "published-time": "2026-12-07T11:17:35+00:00"
+            "time": "2026-12-11T18:06:09+00:00",
+            "published-time": "2026-12-14T09:35:57+00:00"
         },
         {
             "name": "wikimedia/purtle",

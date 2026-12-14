@@ -312,10 +312,9 @@ class Parsoid {
 			$mstr = 'wt';
 		}
 
-		$timing = Timing::fakeTiming( $this->siteConfig, $parseTimeMs );
-		$timing->end( 'wt2html_parse_seconds', [ 'type' => $mstr ] );
-		$version = 'default';
+		$this->histogram->observe( "wt2html_parse_seconds", $parseTimeMs, [ "type" => $mstr ], "type" );
 
+		$version = 'default';
 		if ( Semver::satisfies(
 			$env->getOutputContentVersion(), '!=' . self::defaultHTMLVersion()
 		) ) {
@@ -327,41 +326,12 @@ class Parsoid {
 			'version' => $version
 		] );
 
-		// TODO: Remove fake timing after migration to histogram is complete
 		// @phan-suppress-next-line PhanDeprecatedFunction
-		$inSize = $pageConfig->getPageMainContent();
-		$timing = Timing::fakeTiming( $this->siteConfig, strlen( $inSize ), false );
-		$timing->end( "legacy_wt2html_size_input_bytes", [ "type" => $mstr ] );
-		$this->histogram->observe(
-			"wt2html_size_input_bytes",
-			strlen( $inSize ),
-			[ "type" => $mstr ]
-		);
+		$inSize = strlen( $pageConfig->getPageMainContent() );
+		$this->histogram->observe( "wt2html_size_input_bytes", $inSize, [ "type" => $mstr ] );
 
 		$outSize = strlen( $out['html'] );
-		// TODO: Remove fake timing after migration to histogram is complete
-		$timing = Timing::fakeTiming( $this->siteConfig, $outSize, false );
-		$timing->end( "legacy_wt2html_size_output_bytes", [ "type" => $mstr ] );
 		$this->histogram->observe( "wt2html_size_output_bytes", $outSize, [ "type" => $mstr ] );
-
-		if ( $parseTimeMs > 10 && $outSize > 100 ) {
-			// * Don't bother with this metric for really small parse times
-			//   p99 for initialization time is ~7ms according to grafana.
-			//   So, 10ms ensures that startup overheads don't skew the metrics
-			// * For body_only=false requests, <head> section isn't generated
-			//   and if the output is small, per-request overheads can skew
-			//   the timePerKB metrics.
-			//
-			// NOTE: This is slightly misleading since there are fixed costs
-			// for generating output like the <head> section and should be factored in,
-			// but this is good enough for now as a useful first degree of approxmation.
-
-			// TODO: Remove fake timing after migration to histogram is complete
-			$msPerKB = $parseTimeMs * 1024 / $outSize;
-			$timing = Timing::fakeTiming( $this->siteConfig, $msPerKB );
-			$timing->end( 'legacy_wt2html_msPerKB', [] );
-			$this->histogram->observe( 'wt2html_msPerKB', $msPerKB );
-		}
 
 		// Expensive analyses: sampleStats is randomly sampled will not be
 		// true "often"
@@ -473,22 +443,18 @@ class Parsoid {
 
 		$serialTiming = Timing::start();
 		$wikitext = $handler->fromDOM( $extApi, $selserData );
-		$serialTime = $serialTiming->end();
+		$serialTimeMs = $serialTiming->end();
 
-		$this->recordSerializationMetrics( $options, $serialTime, $wikitext );
+		$labels = [ 'wts' => $selserData === null ? 'noselser' : 'selser' ];
+		$this->recordSerializationMetrics( $options, $serialTimeMs, $wikitext, $labels );
 
 		return $wikitext;
 	}
 
 	private function recordSerializationMetrics(
-		array $options, float $serialTime, string $wikitext
+		array $options, float $serialTimeMs, string $wikitext, array $labels
 	): void {
-		$siteConfig = $this->siteConfig;
-		$htmlSize = $options['htmlSize'] ?? 0;
-		$timing = Timing::fakeTiming( $this->siteConfig, $htmlSize, false );
-		// TODO: Remove fake timing after migration to histogram is complete
-		$timing->end( 'legacy_html2wt_size_input_bytes' );
-		$this->histogram->observe( 'html2wt_size_input_bytes', $htmlSize );
+		$this->histogram->observe( 'html2wt_total_seconds', $serialTimeMs, $labels, "wts" );
 
 		if ( isset( $options['inputContentVersion'] ) ) {
 			$this->siteConfig->incrementCounter(
@@ -497,23 +463,11 @@ class Parsoid {
 			);
 		}
 
-		$timing = Timing::fakeTiming( $this->siteConfig, $serialTime );
-		$timing->end( 'html2wt_total_seconds', [] );
-
-		$timing = Timing::fakeTiming( $this->siteConfig, strlen( $wikitext ), false );
-		// TODO: Remove fake timing after migration to histogram is complete
-		$timing->end( 'legacy_html2wt_size_output_bytes', [] );
-		$this->histogram->observe( 'html2wt_size_output_bytes', strlen( $wikitext ) );
-
-		if ( $htmlSize ) {  // Avoid division by zero
-			// NOTE: the name legacy_html2wt_msPerKB is misleading,
-			//       since $htmlSize measures characters, not bytes.
-			$msPerKB = $serialTime * 1024 / $htmlSize;
-			// TODO: Remove fake timing after migration to histogram is complete
-			$timing = Timing::fakeTiming( $this->siteConfig, $msPerKB );
-			$timing->end( 'legacy_html2wt_msPerKB', [] );
-			$this->histogram->observe( 'html2wt_msPerKB', $msPerKB );
+		if ( isset( $options['htmlSize'] ) ) {
+			$this->histogram->observe( 'html2wt_size_input_bytes', $options['htmlSize'], $labels );
 		}
+
+		$this->histogram->observe( 'html2wt_size_output_bytes', strlen( $wikitext ), $labels );
 	}
 
 	/**
