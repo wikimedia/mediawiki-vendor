@@ -28,6 +28,11 @@ class TestAdyenRecurring extends MaintenanceBase {
 		$this->addOption( 'holder-name', 'cardholder name', false );
 		$this->addOption( 'network-tx-ref', 'scheme transaction ID (networkTxReference) from the first payment', false );
 		$this->addOption( 'brand', 'optional card network, e.g. visa, mc', false );
+		$this->addOption(
+			'payment-method-type',
+			'paymentMethod.type for --network-token charges: networkToken, or scheme as Gravy sends',
+			'networkToken'
+		);
 
 		$this->desiredOptions['config-node']['default'] = 'adyen';
 	}
@@ -90,6 +95,12 @@ class TestAdyenRecurring extends MaintenanceBase {
 	 * @param array $params
 	 */
 	protected function chargeNetworkToken( PaymentProvider $adyen, array $params ): void {
+		$paymentMethodType = $this->getOption( 'payment-method-type' );
+		if ( !in_array( $paymentMethodType, [ 'networkToken', 'scheme' ], true ) ) {
+			throw new \InvalidArgumentException(
+				"--payment-method-type must be networkToken or scheme, got '$paymentMethodType'"
+			);
+		}
 		$api = Context::get()->getProviderConfiguration()->object( 'api' );
 		$rawResponse = $api->createPaymentFromNetworkToken( $params + [
 			'network_token' => $this->getOption( 'network-token' ),
@@ -98,6 +109,7 @@ class TestAdyenRecurring extends MaintenanceBase {
 			'holder_name' => $this->getOption( 'holder-name' ),
 			'network_payment_reference' => $this->getOption( 'network-tx-ref' ),
 			'brand' => $this->getOption( 'brand' ),
+			'payment_method_type' => $paymentMethodType,
 		] );
 
 		if ( ( $rawResponse['resultCode'] ?? null ) !== 'Authorised' ) {

@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ruleset>
 	<rule ref="./vendor/mediawiki/mediawiki-codesniffer/MediaWiki">
-        <exclude name="MediaWiki.Commenting.ClassDocumentation.EmptyComment"/>
-        <exclude name="MediaWiki.Commenting.ClassDocumentation.EmptyLinesStart"/>
-        <exclude name="MediaWiki.Commenting.ClassDocumentation.EmptyLinesEnd"/>
-        <exclude name="MediaWiki.Commenting.CommentBeforeClass.SpacingAfter"/>
-        <exclude name="MediaWiki.Commenting.CommentBeforeClass.StrayStyle"/>
-        <exclude name="MediaWiki.Commenting.FunctionComment.EmptyComment"/>
-        <exclude name="MediaWiki.Commenting.FunctionComment.EmptyLinesEnd"/>
-        <exclude name="MediaWiki.Commenting.FunctionComment.EmptyLinesStart"/>
 		<exclude name="MediaWiki.Commenting.FunctionComment.MissingDocumentationProtected"/>
 		<exclude name="MediaWiki.Commenting.FunctionComment.MissingDocumentationPublic"/>
 		<exclude name="MediaWiki.Commenting.FunctionComment.MissingParamComment"/>
@@ -35,7 +27,6 @@
 		<exclude name="PSR12.Properties.ConstantVisibility.NotFound"/><!-- Let's add these in! -->
 		<exclude name="MediaWiki.Usage.ForbiddenFunctions.escapeshellcmd"/> <!-- We use this to unzip gzipped files in audits  -->
 		<exclude name="MediaWiki.Usage.ForbiddenFunctions.exec"/> <!-- We use this to unzip gzipped files in audits  -->
-        <exclude name="MediaWiki.Usage.ForbiddenFunctions.curl_close"/>
 		<exclude name="Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition"/> <!-- We do this quite a lot in while loops -->
 	</rule>
 	<rule ref="Generic.Files.LineLength">

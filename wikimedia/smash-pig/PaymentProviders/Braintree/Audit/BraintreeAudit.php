@@ -373,7 +373,6 @@ class BraintreeAudit implements AuditParser {
 
 	/**
 	 * Is this a gravy Row.
-	 *
 	 */
 	protected function isOrchestratorMerchantReference( array $row ): bool {
 		$merchantReference = $row['contribution_tracking_id'] ?? $row['orderId'];

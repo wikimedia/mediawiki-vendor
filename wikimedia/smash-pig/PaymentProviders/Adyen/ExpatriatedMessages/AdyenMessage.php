@@ -163,6 +163,6 @@ abstract class AdyenMessage extends ListenerMessage {
 	protected function isOrchestratorMerchantReference( array $notification ): bool {
 		return !empty( $notification['merchantReference'] ) &&
 			!strpos( $notification['merchantReference'], '.' ) &&
-			!is_numeric( $notification['merchantReference'] );
+			preg_match( '/^[0-9A-Za-z]+$/', $notification['merchantReference'] );
 	}
 }

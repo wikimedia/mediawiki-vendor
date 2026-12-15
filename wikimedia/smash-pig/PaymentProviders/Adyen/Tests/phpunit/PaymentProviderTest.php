@@ -162,7 +162,6 @@ class PaymentProviderTest extends BaseAdyenTestCase {
 	 * API will json_decode it to null
 	 *
 	 * @see PaymentProviders/Adyen/Api.php:101
-	 *
 	 */
 	public function testBadApprovePayment() {
 		$this->mockApi->expects( $this->once() )
@@ -241,7 +240,6 @@ class PaymentProviderTest extends BaseAdyenTestCase {
 	 * SoapFault within the Api class which is then caught and false is returned
 	 *
 	 * @see PaymentProviders/Adyen/Api.php:125
-	 *
 	 */
 	public function testBadCancelPayment() {
 		$gatewayTxnId = 'CANCEL-TEST-' . rand( 0, 100 );

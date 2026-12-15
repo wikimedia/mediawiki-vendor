@@ -6,7 +6,6 @@ use SmashPig\Core\Helpers\CurrencyRoundingHelper;
 use SmashPig\Tests\BaseSmashPigUnitTestCase;
 
 /**
- *
  * @package SmashPig\Tests
  * @group Helpers
  */

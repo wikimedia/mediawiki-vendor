@@ -41,8 +41,6 @@ use SmashPig\PaymentProviders\RiskScorer;
 /**
  * Class PaymentProvider
  * @package SmashPig\PaymentProviders\Adyen
- *
- *
  */
 abstract class PaymentProvider implements
 	ICancelablePaymentProvider,

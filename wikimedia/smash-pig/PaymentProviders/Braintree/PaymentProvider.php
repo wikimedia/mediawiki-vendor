@@ -417,10 +417,14 @@ class PaymentProvider implements
 			if ( $response->isSuccessful() ) {
 				if ( isset( $detail['id'] ) ) {
 					$response->setGatewayRefundId( $detail['id'] );
-					$response->setPaymentOrchestratorReversalId( $detail['id'] );
 				}
-				// PayPal's own refund ID, as it appears in PayPal's settlement files
-				$response->setBackendProcessorReversalId( $detail['details']['refundId'] ?? null );
+				// PayPal refunds carry PayPal's own refund ID, as it appears in PayPal's
+				// settlement files - Braintree is only orchestrating those. Other
+				// methods (Venmo) have no separate backend ID, so set neither.
+				if ( !empty( $detail['details']['refundId'] ) ) {
+					$response->setBackendProcessorReversalId( $detail['details']['refundId'] );
+					$response->setPaymentOrchestratorReversalId( $detail['id'] ?? null );
+				}
 			} else {
 				// look message from status history and add to error message
 				if ( isset( $detail['statusHistory'] ) && !empty( $detail['statusHistory'][0]['processorResponse']['message'] ) ) {

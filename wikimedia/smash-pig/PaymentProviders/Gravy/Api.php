@@ -2,7 +2,6 @@
 
 namespace SmashPig\PaymentProviders\Gravy;
 
-use Gr4vy\Gr4vyConfig;
 use SmashPig\Core\Context;
 use SmashPig\Core\Http\OutboundRequest;
 use SmashPig\Core\Logging\ApiOperation;

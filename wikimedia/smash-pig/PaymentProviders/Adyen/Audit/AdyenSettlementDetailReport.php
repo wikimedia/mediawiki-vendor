@@ -36,7 +36,9 @@ class AdyenSettlementDetailReport extends AdyenAudit {
 		if ( $msg['type'] === 'donation' ) {
 			// Not adding to (e.g) chargeback_reversal for now as not really an auth/capture scenario.
 			$msg['modification_reference'] = $row['Modification Reference'];
-			$msg['capture_id'] = $row['Modification Reference'];
+			if ( !$this->isUnreliableCaptureId( $row, $row['Modification Reference'] ) ) {
+				$msg['capture_id'] = $row['Modification Reference'];
+			}
 			$msg['auth_id'] = $row['Psp Reference'];
 		}
 
@@ -89,7 +91,7 @@ class AdyenSettlementDetailReport extends AdyenAudit {
 		}
 		$reference = str_replace( ' ', '-', $row['Modification Reference'] ?: ( $row['Type'] . '-' . $row['Booking Date'] ) );
 
-		if ( $type === 'misccosts' || $type === 'depositcorrection' || $type === 'manualcorrected' ) {
+		if ( in_array( $type, [ 'misccosts', 'depositcorrection', 'manualcorrected', 'reserveadjustment' ], true ) ) {
 			$reference .= '-' . $amount;
 		}
 		$prefix = in_array( $type, $this->adjustmentTypes, true ) ? 'adjustment-' . $row['Batch Number'] . '-' : 'fee-';
@@ -97,7 +99,7 @@ class AdyenSettlementDetailReport extends AdyenAudit {
 			'settled_date' => UtcDate::getUtcTimestamp( $row[$this->date], $row['TimeZone'] ),
 			'date' => UtcDate::getUtcTimestamp( $row[$this->date], $row['TimeZone'] ),
 			'gateway' => 'adyen',
-			'type' => in_array( $type, [ 'depositcorrection', 'manualcorrected' ], true ) ? 'adjustment' : 'fee',
+			'type' => in_array( $type, [ 'depositcorrection', 'manualcorrected', 'reserveadjustment' ], true ) ? 'adjustment' : 'fee',
 			'gateway_txn_id' => $prefix . $reference,
 			'invoice_id' => $row['Merchant Reference'],
 			'settlement_batch_reference' => $row['Batch Number'] ?? null,

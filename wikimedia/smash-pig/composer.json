@@ -63,7 +63,7 @@
         "psr/log": "^1|^2|^3",
         "psr/container": "~1.0 || ~2.0",
         "corneltek/getoptionkit": "^2.5",
-        "gr4vy/gr4vy-php": "0.27",
+        "lcobucci/jwt": "^5",
         "brick/money": "^0.10.3",
         "phpseclib/phpseclib": "~3"
     },

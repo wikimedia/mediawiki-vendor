@@ -7,9 +7,7 @@ use SmashPig\Maintenance\MaintenanceBase;
 use SmashPig\PaymentProviders\dlocal\PaymentProvider;
 
 /**
- *	A valid response from this authorize will return a rediect_url that you can paste into the browser to
- * complete the payment
- *
+ * Gets the status of a single payment
  */
 class TestGetPaymentStatus extends MaintenanceBase {
 

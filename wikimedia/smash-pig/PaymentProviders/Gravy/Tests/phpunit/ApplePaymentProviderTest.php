@@ -1,10 +1,10 @@
 <?php
 namespace SmashPig\PaymentProviders\Gravy\Tests\phpunit;
 
-use Gr4vy\Gr4vyConfig;
 use PHPUnit\Framework\MockObject\Exception;
 use SmashPig\PaymentData\FinalStatus;
 use SmashPig\PaymentProviders\Gravy\ApplePayPaymentProvider;
+use SmashPig\PaymentProviders\Gravy\Gr4vyConfig;
 use SmashPig\PaymentProviders\Gravy\PaymentMethod;
 use SmashPig\PaymentProviders\Gravy\Tests\BaseGravyTestCase;
 

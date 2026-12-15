@@ -6,15 +6,17 @@ use SmashPig\Core\Helpers\Base62Helper;
 use SmashPig\Core\UtcDate;
 use SmashPig\PaymentProviders\Stripe\ReferenceData;
 
-// Shared parser logic for Stripe settlement and activity files.
-// Stripe field references:
-// - Payout reconciliation: https://docs.stripe.com/reports/report-types/payout-reconciliation
-// - Balance change from activity: https://docs.stripe.com/reports/report-types/balance-change-from-activity
-// - Metadata: https://docs.stripe.com/metadata
-//
-// Normalized output intentionally stays within the finite set of fields used by
-// the other processor audit implementations. Stripe-specific source columns are
-// used only as inputs and are not exposed directly in parsed output.
+/**
+ * Shared parser logic for Stripe settlement and activity files.
+ * Stripe field references:
+ * - Payout reconciliation: https://docs.stripe.com/reports/report-types/payout-reconciliation
+ * - Balance change from activity: https://docs.stripe.com/reports/report-types/balance-change-from-activity
+ * - Metadata: https://docs.stripe.com/metadata
+ *
+ * Normalized output intentionally stays within the finite set of fields used by
+ * the other processor audit implementations. Stripe-specific source columns are
+ * used only as inputs and are not exposed directly in parsed output.
+ */
 abstract class BaseParser {
 
 	private string $sourceFilePath = '';

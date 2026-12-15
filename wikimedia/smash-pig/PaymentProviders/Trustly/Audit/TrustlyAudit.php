@@ -166,8 +166,6 @@ class TrustlyAudit implements AuditParser {
 		return array_merge( $this->fileData, array_values( $this->payouts ) );
 	}
 
-	/**
-	 */
 	protected function parseLine( $row ): void {
 		try {
 			// When we get more confident we might permit anything with a non-zero amount

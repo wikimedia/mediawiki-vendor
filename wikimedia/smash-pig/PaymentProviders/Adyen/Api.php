@@ -248,7 +248,9 @@ class Api {
 	 *
 	 * @param array $params
 	 * amount, currency, order_id, processor_contact_id, network_token, expiry_month,
-	 * expiry_year, holder_name, network_payment_reference, optional brand
+	 * expiry_year, holder_name, network_payment_reference, optional brand,
+	 * optional payment_method_type ('networkToken' by default, or 'scheme', which is
+	 * what Gravy sends for subsequent charges on its network tokens)
 	 * @return array
 	 * @throws \SmashPig\Core\ApiException
 	 * @link https://docs.adyen.com/online-payments/network-tokenization#manage-network-tokens-yourself
@@ -261,7 +263,7 @@ class Api {
 				'reference' => $params['order_id'],
 				'merchantAccount' => $this->account,
 				'paymentMethod' => [
-					'type' => 'networkToken',
+					'type' => $params['payment_method_type'] ?? 'networkToken',
 					'number' => $params['network_token'],
 					'expiryMonth' => $params['expiry_month'],
 					'expiryYear' => $params['expiry_year'],

@@ -8,9 +8,8 @@ use SmashPig\Core\Context;
 use SmashPig\Maintenance\MaintenanceBase;
 
 /**
- *	A valid response from this authorize will return a rediect_url that you can paste into the browser to
- * complete the payment
- *
+ * A valid response from this authorize will return a redirect_url that you
+ * can paste into the browser to complete the payment
  */
 class TestAuthorizeRedirectPayment extends MaintenanceBase {
 

@@ -4,14 +4,16 @@ namespace SmashPig\PaymentProviders\Stripe\Audit;
 
 use SmashPig\Core\DataFiles\AuditParser;
 
-// Public Stripe audit parser entrypoint.
-//
-// This mirrors the PayPal approach: callers instantiate a single audit class,
-// and this class selects the appropriate internal parser for the file.
-//
-// Detection rules:
-// - Primary: filename prefix, because SmashPig controls the generated names.
-// - Secondary: CSV header inspection, as a fallback for unexpected filenames.
+/**
+ * Public Stripe audit parser entrypoint.
+ *
+ * This mirrors the PayPal approach: callers instantiate a single audit class,
+ * and this class selects the appropriate internal parser for the file.
+ *
+ * Detection rules:
+ * - Primary: filename prefix, because SmashPig controls the generated names.
+ * - Secondary: CSV header inspection, as a fallback for unexpected filenames.
+ */
 class StripeAudit implements AuditParser {
 
 	private string $sourceFilePath;

@@ -2,8 +2,10 @@
 
 namespace SmashPig\PaymentProviders\Stripe\Audit;
 
-// Parser for balance_change_from_activity report exports.
-// Docs: https://docs.stripe.com/reports/report-types/balance-change-from-activity
+/**
+ * Parser for balance_change_from_activity report exports.
+ * Docs: https://docs.stripe.com/reports/report-types/balance-change-from-activity
+ */
 class PaymentsParser extends BaseParser {
 	protected function getSettledDateFields(): array {
 		return [

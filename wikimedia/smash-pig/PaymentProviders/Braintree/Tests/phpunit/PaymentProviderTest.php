@@ -224,7 +224,8 @@ class PaymentProviderTest extends BaseSmashPigUnitTestCase {
 		$response = $provider->refundPayment( $request );
 		$this->assertEquals( FinalStatus::COMPLETE, $response->getStatus() );
 		$this->assertCount( 0, array_merge( $response->getValidationErrors(), $response->getErrors() ) );
-		$this->assertEquals( 'cmVmdW5kX2I2bm0ydGE3', $response->getPaymentOrchestratorReversalId() );
+		$this->assertEquals( 'cmVmdW5kX2I2bm0ydGE3', $response->getGatewayRefundId() );
+		$this->assertNull( $response->getPaymentOrchestratorReversalId() );
 		$this->assertNull( $response->getBackendProcessorReversalId() );
 	}
 

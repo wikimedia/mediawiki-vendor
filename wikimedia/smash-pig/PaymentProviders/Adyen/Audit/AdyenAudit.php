@@ -27,7 +27,6 @@ abstract class AdyenAudit implements AuditParser {
 		'settlecost',
 		'paidout',
 		'paidoutreversed',
-		'reserveadjustment',
 		// payments accounting report ignored types
 		'received',
 		'authorised',
@@ -74,6 +73,14 @@ abstract class AdyenAudit implements AuditParser {
 	 */
 	protected array $adjustmentTypes;
 
+	/**
+	 * For nyce a modification reference matching the Psp Reference is not a reliable capture ID.
+	 */
+	protected function isUnreliableCaptureId( array $row, string $modificationReference ): bool {
+		return $modificationReference === $row['Psp Reference']
+			&& in_array( $row['Payment Method'], [ 'nyce', 'nyce_applepay' ], true );
+	}
+
 	abstract protected function parseDonation( array $row, array $msg );
 
 	abstract protected function parseRefund( array $row, array $msg );
@@ -116,7 +123,7 @@ abstract class AdyenAudit implements AuditParser {
 		$row = array_combine( $this->columnHeaders, $line );
 		$type = strtolower( $row[$this->type] );
 		$this->feeTypes = [ 'fee', 'invoicededuction', 'misccosts', 'paymentcost' ];
-		$this->adjustmentTypes = [ 'balancetransfer', 'depositcorrection', 'manualcorrected' ];
+		$this->adjustmentTypes = [ 'balancetransfer', 'depositcorrection', 'manualcorrected', 'reserveadjustment' ];
 		if ( in_array( $type, $this->feeTypes, true ) || in_array( $type, $this->adjustmentTypes, true ) ) {
 			$this->fileData[] = $this->getAccountLevelTransaction( $row, $rowNumber );
 			return;
@@ -285,7 +292,6 @@ abstract class AdyenAudit implements AuditParser {
 	/**
 	 * Skip lines where we do not want to process
 	 * eg Gravy transactions coming in on the adyen audit
-	 *
 	 */
 	protected function isOrchestratorMerchantReference( array $row ): bool {
 		$merchantReference = $row[$this->merchantReference];

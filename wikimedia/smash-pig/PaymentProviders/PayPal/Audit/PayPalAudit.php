@@ -198,8 +198,6 @@ class PayPalAudit implements AuditParser {
 		return $this->fileData;
 	}
 
-	/**
-	 */
 	protected function parseLine( $row ): void {
 		try {
 			$this->fileData[] = $this->getParser( $row )->getMessage();

@@ -192,7 +192,6 @@ class PaymentProvider implements IGetLatestPaymentStatusProvider, ICancelablePay
 	 * This is copied from PlaceholderFiscalNumber.php in Donation Interface
 	 *
 	 * TODO: Find this a better place to live (maybe)
-	 *
 	 */
 	protected function addPlaceholderCreateHostedPaymentParams( &$params ): void {
 		$placeholders = [

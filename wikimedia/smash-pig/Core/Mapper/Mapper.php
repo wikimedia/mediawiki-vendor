@@ -66,7 +66,6 @@ use Symfony\Component\Yaml\Yaml;
  * ]
  *
  * @package SmashPig\Core
- *
  */
 class Mapper {
 

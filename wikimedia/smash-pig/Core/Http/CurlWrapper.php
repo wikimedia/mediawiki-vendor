@@ -130,7 +130,6 @@ class CurlWrapper {
 		} while ( $continue ); // End while cURL transaction hasn't returned something useful
 
 		// Clean up and return
-		curl_close( $ch );
 		fclose( $curlDebugLog );
 
 		if ( $response === false ) {

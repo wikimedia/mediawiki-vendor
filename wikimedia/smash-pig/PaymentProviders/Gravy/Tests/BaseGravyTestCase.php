@@ -2,11 +2,11 @@
 
 namespace SmashPig\PaymentProviders\Gravy\Tests;
 
-use Gr4vy\Gr4vyConfig;
 use PHPUnit\Framework\MockObject\Exception;
 use SmashPig\Core\Context;
 use SmashPig\Core\ProviderConfiguration;
 use SmashPig\PaymentProviders\Gravy\Api;
+use SmashPig\PaymentProviders\Gravy\Gr4vyConfig;
 use SmashPig\Tests\BaseSmashPigUnitTestCase;
 
 class BaseGravyTestCase extends BaseSmashPigUnitTestCase {

@@ -78,7 +78,7 @@ class PaymentProviderTest extends BaseGravyTestCase {
 		$curlErrorMessage = 'cURL error 28: Operation timed out after 30000 milliseconds';
 
 		// Mock the Gravy SDK client to return a cURL error string
-		$mockGravyClient = $this->createMock( \Gr4vy\Gr4vyConfig::class );
+		$mockGravyClient = $this->createMock( \SmashPig\PaymentProviders\Gravy\Gr4vyConfig::class );
 		$mockGravyClient->expects( $this->exactly( 2 ) )
 			->method( 'deletePaymentMethod' )
 			->with( $paymentMethodId )

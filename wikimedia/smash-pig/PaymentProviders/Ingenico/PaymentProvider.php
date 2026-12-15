@@ -103,7 +103,6 @@ abstract class PaymentProvider implements IPaymentProvider, ICancelablePaymentPr
 	}
 
 	/**
-	 *
 	 * @param string $gatewayTxnId
 	 * @return CancelPaymentResponse
 	 * @throws \SmashPig\Core\ApiException

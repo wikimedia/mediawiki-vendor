@@ -41,7 +41,6 @@ use SmashPig\PaymentProviders\Braintree\Exceptions\SignatureValidatorException;
  * This approach confirms two things, the sender of the payload *is* Braintree, and the contents of
  * the message have not been tampered with over the wire.
  * -------------------------------------------------------------------------------------
- *
  */
 class SignatureValidator {
 

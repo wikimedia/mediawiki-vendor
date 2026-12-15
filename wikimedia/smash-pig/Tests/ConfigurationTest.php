@@ -4,8 +4,6 @@ namespace SmashPig\Tests;
 use SmashPig\Core\Context;
 use SmashPig\Core\Logging\LogStreams\ConsoleLogStream;
 
-/**
- */
 class ConfigurationTest extends BaseSmashPigUnitTestCase {
 
 	public function testOverride() {

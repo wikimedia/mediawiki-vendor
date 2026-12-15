@@ -23,7 +23,6 @@ abstract class AbstractTransformer implements Transformer {
 	 * @param array $original original input data
 	 * @param array $transformed copy of $original passed in by reference to be updated
 	 * and passed back as transformed output data.
-	 *
 	 */
 	public function __invoke( $original, &$transformed ) {
 		if ( $this->canItBeTransformed( $original ) ) {
@@ -35,7 +34,6 @@ abstract class AbstractTransformer implements Transformer {
 	 * @param array $original original input data
 	 * @param array &$transformed copy of $original passed in by reference to be updated
 	 * and passed back as transformed output data.
-	 *
 	 */
 	abstract public function transform( $original, &$transformed );
 

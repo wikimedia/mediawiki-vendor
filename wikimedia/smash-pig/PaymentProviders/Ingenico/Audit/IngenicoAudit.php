@@ -150,7 +150,6 @@ class IngenicoAudit implements AuditParser {
 	 * TODO: for refunds of recurring payments, determine whether the
 	 * refund's EffortID is always the negative of the corresponding
 	 * installment's EffortID. We want to know which one we refunded.
-	 *
 	 */
 	protected function parseRefund( DOMElement $recordNode, string $type, string $gateway ): array {
 		$record = $this->xmlToArray( $recordNode, $this->refundMap );

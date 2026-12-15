@@ -12,7 +12,6 @@ use SmashPig\PaymentProviders\Gravy\PaymentStatusNormalizer;
  * Determines the presence of errors based on specific conditions such as error response type,
  * error codes, intent outcomes, 3D Secure errors, and failed payment statuses.
  */
-
 class ErrorChecker {
 	public const UNKNOWN_FAILED_PAYMENT_STATUS_ERROR_CODE = 'unknown_failed_payment_status_error_code';
 	public const UNKNOWN_3_D_SECURE_ERROR_CODE = 'unknown_3d_secure_error_code';

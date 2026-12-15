@@ -13,7 +13,6 @@ use SmashPig\PaymentData\FinalStatus;
  *
  * Note: not all payment providers supply or require these extra fields. See T383400 for details.
  */
-
 class PaymentProviderExtendedResponse extends PaymentProviderResponse {
 
 	use RedirectResponseTrait;
