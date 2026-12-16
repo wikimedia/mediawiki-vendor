@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 /**
  * Copyright 2022 Wikimedia Foundation
  *
@@ -144,7 +146,7 @@ abstract class MinifierState {
 	 * @return $this
 	 */
 	public function ensureNewline() {
-		if ( $this->minifiedOutput !== '' && substr( $this->minifiedOutput, -1 ) !== "\n" ) {
+		if ( $this->minifiedOutput !== '' && !str_ends_with( $this->minifiedOutput, "\n" ) ) {
 			$this->addOutput( "\n" );
 		}
 		return $this;

@@ -1,8 +1,9 @@
 <?php
+declare( strict_types = 1 );
+
 /**
  * @private
  * @see less-3.13.1.js#VariableCall
- * @todo missing allowRoot implementation https://github.com/less/less.js/commit/b67403d3
  */
 class Less_Tree_VariableCall extends Less_Tree {
 
@@ -26,6 +27,7 @@ class Less_Tree_VariableCall extends Less_Tree {
 		$this->variable = $variable;
 		$this->index = $index;
 		$this->currentFileInfo = $currentFileInfo;
+		$this->allowRoot = true;
 	}
 
 	public function accept( $visitor ) {
@@ -49,7 +51,6 @@ class Less_Tree_VariableCall extends Less_Tree {
 				// @todo - note looks like dead code, do we need it ?
 				$rules = $detachedRuleset;
 			} elseif ( $detachedRuleset instanceof Less_Tree && is_array( $detachedRuleset->value ) ) {
-				// @phan-suppress-next-line PhanTypeMismatchArgument False positive
 				$rules = new Less_Tree_Ruleset( null, $detachedRuleset->value );
 			} else {
 				throw new Less_Exception_Compiler( 'Could not evaluate variable call ' . $this->variable );
