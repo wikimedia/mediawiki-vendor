@@ -187,11 +187,9 @@ class PaymentProvider implements
 		// before delete customer from vault, make sure no recurring token associated otherwise this deletion will be failed
 		$deletePaymentVaultRawData = $this->api->deletePaymentMethodFromVault( $paymentTxnId );
 		if ( $deletePaymentVaultRawData['data']['deletePaymentMethodFromVault']['clientMutationId'] === $paymentTxnId ) {
-			// get the token delete successfully, ready to delete customer from vault
-			$deleteCustomerRawData = $this->api->deleteCustomer( $customerId );
-			if ( $deleteCustomerRawData['data']['deleteCustomer']['clientMutationId'] === $customerId ) {
-				return true;
-			}
+			// Attempt to delete the customer record as well, but don't fail if we can't
+			$this->api->deleteCustomer( $customerId );
+			return true;
 		}
 		return false;
 	}
@@ -344,9 +342,7 @@ class PaymentProvider implements
 		$response->setGatewayTxnId( $transaction['id'] );
 
 		$donorDetails = $this->getDonorDetailsFromParams( $params );
-		$donorDetails->setCustomerId(
-			$transaction['paymentMethodSnapshot']['payer']['payerId'] ?? $transaction['customer']['id'] ?? null
-		);
+		$donorDetails->setCustomerId( $transaction['customer']['id'] ?? null );
 		$response->setDonorDetails( $donorDetails );
 
 		$this->setMethodSpecificResponseFields( $transaction, $response );
@@ -354,7 +350,6 @@ class PaymentProvider implements
 		// The recurring token (vault) is the id of paymentMethod
 		if ( isset( $transaction['recurring'] ) && isset( $transaction['paymentMethod']['id'] ) ) {
 			$response->setRecurringPaymentToken( $transaction['paymentMethod']['id'] );
-			// FIXME: this should be the Braintree customer ID but for paypal we're setting it to the PayPal Payer ID
 			$response->setProcessorContactID( $donorDetails->getCustomerId() );
 		}
 		$response->setStatus( $mappedStatus );

@@ -91,7 +91,6 @@ class PayPalPaymentProviderTest extends BaseBraintreeTest {
 		$this->assertEquals( $payer[ 'lastName' ], $donor_details->getLastName() );
 		$this->assertEquals( $payer[ 'email' ], $donor_details->getEmail() );
 		$this->assertEquals( $payer[ 'phone' ], $donor_details->getPhone() );
-		$this->assertEquals( $payer[ 'payerId' ], $donor_details->getCustomerId() );
 		$this->assertEquals( 'BlahDeDah', $response->getAuthID() );
 		$this->assertNull( $response->getCaptureID() );
 		$this->assertEquals( 'paypal', $response->getBackendProcessor() );
@@ -215,7 +214,7 @@ class PayPalPaymentProviderTest extends BaseBraintreeTest {
 		$this->assertEquals( $payer[ 'lastName' ], $donor_details->getLastName() );
 		$this->assertEquals( $payer[ 'email' ], $donor_details->getEmail() );
 		$this->assertEquals( $payer[ 'phone' ], $donor_details->getPhone() );
-		$this->assertEquals( $payer[ 'payerId' ], $donor_details->getCustomerId() );
+		$this->assertEquals( $payer[ 'payerId' ], $response->getBackendProcessorContactID() );
 	}
 
 	public function testCreatePaymentValidationErrorWhenCalledWithoutRequiredFields() {
