@@ -33,6 +33,7 @@ return array(
     'Wikimedia\\Assert\\' => array($vendorDir . '/wikimedia/assert/src'),
     'Wikimedia\\' => array($vendorDir . '/wikimedia/wrappedstring/src', $vendorDir . '/wikimedia/wait-condition-loop/src', $vendorDir . '/wikimedia/running-stat/src', $vendorDir . '/wikimedia/relpath/src', $vendorDir . '/wikimedia/php-session-serializer/src', $vendorDir . '/wikimedia/ip-utils/src', $vendorDir . '/wikimedia/scoped-callback/src'),
     'Webauthn\\' => array($vendorDir . '/web-auth/webauthn-lib/src'),
+    'UtfNormal\\' => array($vendorDir . '/wikimedia/utfnormal/src'),
     'Symfony\\Polyfill\\Php85\\' => array($vendorDir . '/symfony/polyfill-php85'),
     'Symfony\\Polyfill\\Php84\\' => array($vendorDir . '/symfony/polyfill-php84'),
     'Symfony\\Component\\Yaml\\' => array($vendorDir . '/symfony/yaml'),

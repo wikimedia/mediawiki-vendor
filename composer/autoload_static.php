@@ -52,6 +52,10 @@ class ComposerStaticInit_mediawiki_vendor
             'Wikimedia\\' => 10,
             'Webauthn\\' => 9,
         ),
+        'U' =>
+        array (
+            'UtfNormal\\' => 10,
+        ),
         'S' =>
         array (
             'Symfony\\Polyfill\\Php85\\' => 23,
@@ -247,6 +251,10 @@ class ComposerStaticInit_mediawiki_vendor
         'Webauthn\\' =>
         array (
             0 => __DIR__ . '/..' . '/web-auth/webauthn-lib/src',
+        ),
+        'UtfNormal\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/wikimedia/utfnormal/src',
         ),
         'Symfony\\Polyfill\\Php85\\' =>
         array (
