@@ -49,6 +49,10 @@ class ComposerStaticInit_mediawiki_vendor
             'Wikimedia\\Assert\\' => 17,
             'Wikimedia\\' => 10,
         ),
+        'U' =>
+        array (
+            'UtfNormal\\' => 10,
+        ),
         'S' =>
         array (
             'Symfony\\Polyfill\\Php85\\' => 23,
@@ -210,6 +214,10 @@ class ComposerStaticInit_mediawiki_vendor
             4 => __DIR__ . '/..' . '/wikimedia/php-session-serializer/src',
             5 => __DIR__ . '/..' . '/wikimedia/ip-utils/src',
             6 => __DIR__ . '/..' . '/wikimedia/scoped-callback/src',
+        ),
+        'UtfNormal\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/wikimedia/utfnormal/src',
         ),
         'Symfony\\Polyfill\\Php85\\' =>
         array (
