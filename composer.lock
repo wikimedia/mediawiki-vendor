@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d08ba97769a1e2a84938dfb9d6a94edf",
+    "content-hash": "849b9e3650a9faa5a4ac4de4b9b4f06c",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -5158,16 +5158,16 @@
         },
         {
             "name": "wikimedia/parsoid",
-            "version": "v0.24.2",
+            "version": "v0.24.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-services-parsoid.git",
-                "reference": "0896b95b4e8ac0f8c114ac43afad18902861babc"
+                "reference": "87a14a66517d9bd2b35ec99a564be7e53ea0aafa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-services-parsoid/zipball/0896b95b4e8ac0f8c114ac43afad18902861babc",
-                "reference": "0896b95b4e8ac0f8c114ac43afad18902861babc",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-services-parsoid/zipball/87a14a66517d9bd2b35ec99a564be7e53ea0aafa",
+                "reference": "87a14a66517d9bd2b35ec99a564be7e53ea0aafa",
                 "shasum": ""
             },
             "require": {
@@ -5187,7 +5187,7 @@
                 "wikimedia/json-codec": "^5.0.0",
                 "wikimedia/object-factory": "^6.0.0 || ^7.0.0",
                 "wikimedia/remex-html": "^5.1.0 || ^6.0.0",
-                "wikimedia/utfnormal": "^4.0",
+                "wikimedia/utfnormal": "^4.0 || ^5.0.0",
                 "wikimedia/wikipeg": "^6.0.0",
                 "wikimedia/zest-css": "^4.1.0"
             },
@@ -5235,11 +5235,11 @@
             ],
             "support": {
                 "irc": "irc://irc.libera.chat/mediawiki-parsoid",
-                "source": "https://github.com/wikimedia/mediawiki-services-parsoid/tree/v0.24.2",
+                "source": "https://github.com/wikimedia/mediawiki-services-parsoid/tree/v0.24.3",
                 "wiki": "https://www.mediawiki.org/wiki/Parsoid"
             },
-            "time": "2026-11-21T19:42:02+00:00",
-            "published-time": "2026-11-21T19:56:34+00:00"
+            "time": "2026-12-19T11:09:15+00:00",
+            "published-time": "2026-12-20T01:38:59+00:00"
         },
         {
             "name": "wikimedia/purtle",
