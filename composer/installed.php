@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'bd9a6b4884ff475675592dd25675509e30ed85b9',
+        'reference' => 'a42f80dbcc28660de6ba26d47052d55350deb215',
         'type' => 'library',
         'install_path' => __DIR__ . '/../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'bd9a6b4884ff475675592dd25675509e30ed85b9',
+            'reference' => 'a42f80dbcc28660de6ba26d47052d55350deb215',
             'type' => 'library',
             'install_path' => __DIR__ . '/../',
             'aliases' => array(),
@@ -618,8 +618,8 @@
             'dev_requirement' => false,
         ),
         'web-auth/webauthn-lib' => array(
-            'pretty_version' => '5.3.18',
-            'version' => '5.3.18.0',
+            'pretty_version' => '5.3.19',
+            'version' => '5.3.19.0',
             'reference' => '5fb645912480c0bb4d33b4c3fe5895dc97f83237',
             'type' => 'library',
             'install_path' => __DIR__ . '/../web-auth/webauthn-lib',
