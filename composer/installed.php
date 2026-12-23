@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'be5acda3c87c15685585e6ab2d0a2f0c76bb45c9',
+        'reference' => '44b308d716519d389140b15cf81b157aed764c45',
         'type' => 'library',
         'install_path' => __DIR__ . '/../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'be5acda3c87c15685585e6ab2d0a2f0c76bb45c9',
+            'reference' => '44b308d716519d389140b15cf81b157aed764c45',
             'type' => 'library',
             'install_path' => __DIR__ . '/../',
             'aliases' => array(),
@@ -742,9 +742,9 @@
             'dev_requirement' => false,
         ),
         'spomky-labs/pki-framework' => array(
-            'pretty_version' => '1.6.4',
-            'version' => '1.6.4.0',
-            'reference' => '7768557b0dfce77f4be5fa45085fedf195b3b589',
+            'pretty_version' => '1.6.5',
+            'version' => '1.6.5.0',
+            'reference' => '4f6f5a392a0175e7a2dd90c040325b669bbcfd1f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../spomky-labs/pki-framework',
             'aliases' => array(),
@@ -849,7 +849,7 @@
         'symfony/polyfill-intl-normalizer' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '1.17.1',
+                0 => '1.99',
             ),
         ),
         'symfony/polyfill-mbstring' => array(
