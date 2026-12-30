@@ -3698,8 +3698,8 @@
         },
         {
             "name": "web-auth/webauthn-lib",
-            "version": "5.4.2",
-            "version_normalized": "5.4.2.0",
+            "version": "5.4.4",
+            "version_normalized": "5.4.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-auth/webauthn-lib.git",
@@ -3735,7 +3735,7 @@
                 "web-token/jwt-library": "Mandatory for fetching Metadata Statement from distant sources"
             },
             "time": "2026-12-25T14:25:48+00:00",
-            "published-time": "2026-12-27T18:12:37+00:00",
+            "published-time": "2026-12-29T21:50:35+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -3771,7 +3771,7 @@
                 "webauthn"
             ],
             "support": {
-                "source": "https://github.com/web-auth/webauthn-lib/tree/5.4.2"
+                "source": "https://github.com/web-auth/webauthn-lib/tree/5.4.4"
             },
             "funding": [
                 {
