@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5ac3e7e081dc2777cc9a4ed3cbd661f2",
+    "content-hash": "e24bb7b0c7d909c5ba5f3587f893d2ec",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3851,7 +3851,7 @@
         },
         {
             "name": "web-auth/webauthn-lib",
-            "version": "5.4.2",
+            "version": "5.4.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-auth/webauthn-lib.git",
@@ -3920,7 +3920,7 @@
                 "webauthn"
             ],
             "support": {
-                "source": "https://github.com/web-auth/webauthn-lib/tree/5.4.2"
+                "source": "https://github.com/web-auth/webauthn-lib/tree/5.4.4"
             },
             "funding": [
                 {
@@ -3933,7 +3933,7 @@
                 }
             ],
             "time": "2026-12-25T14:25:48+00:00",
-            "published-time": "2026-12-27T18:12:37+00:00"
+            "published-time": "2026-12-29T21:50:35+00:00"
         },
         {
             "name": "wikimedia/assert",
